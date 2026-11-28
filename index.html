@@ -266,7 +266,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ============ KONFIGURASI BACKEND ============
    Isi dengan URL Web App Google Apps Script (Deploy > Manage deployments > URL berakhiran /exec).
    Jika file ini dibuka dari dalam Apps Script sendiri, nilai ini diabaikan. */
-const API_URL='ISI_URL_WEB_APP_APPS_SCRIPT_/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbzV1-FR0URiZoC59LYpRAUZ0J2CNRRaoIxBaLzm1JTmfAg9e8w_tcH3z9d3IIFGgnMu/exec';
 const inGAS=typeof google!=='undefined'&&google.script&&google.script.run;
 const gs=(fn,...a)=>inGAS
   ?new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))
