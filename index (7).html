@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTBK-SNBT Belajar</title>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','style','textarea','input']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{
+  --moss:#3f4f1c;--moss2:#556b2f;--moss3:#6f8a3a;--ye:#f4c430;--ye2:#ffe082;--ye3:#fff6cf;
+  --bg:#f3f5e4;--card:#ffffff;--tx:#25301a;--mu:#6b7556;--bd:#dfe5c6;
+  --pr:#556b2f;--pr2:#3f4f1c;--hl:#f4f7e1;--ok:#2e7d32;--no:#b3261e;--wa:#b26a00;
+}
+@media(prefers-color-scheme:dark){:root{--bg:#161d0c;--card:#222c13;--tx:#eef2dc;--mu:#a9b48a;--bd:#3a4723;--hl:#2d3a18;--pr:#b5cc6a;--pr2:#d9e8a0;--ok:#81c784;--no:#f28b82;--wa:#ffb74d;--ye3:#3a3410}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--tx);font:16px/1.7 'Segoe UI',system-ui,Roboto,sans-serif;
+  background:radial-gradient(900px 500px at 100% -5%,#f4c43033,transparent 60%),radial-gradient(800px 500px at -5% 105%,#6f8a3a30,transparent 60%),var(--bg);background-attachment:fixed}
+/* ---------- Watermark ---------- */
+.wm{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wm span{transform:rotate(-24deg);white-space:nowrap;font:800 clamp(2.2rem,8vw,6.5rem)/1 Georgia,'Times New Roman',serif;letter-spacing:.12em;color:var(--moss2);opacity:.07;user-select:none}
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:30;color:#fff;background:linear-gradient(120deg,var(--moss) 0%,var(--moss2) 60%,#6b8230 100%);border-bottom:4px solid var(--ye);box-shadow:0 4px 18px #1b260a55}
+.hd{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo,.logo-fb{width:54px;height:54px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;border:3px solid var(--ye);flex:none;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.brand h1{margin:0;font-size:1.25rem;line-height:1.2;letter-spacing:.2px}
+.brand h1 small{font-weight:500;opacity:.8;font-size:.78rem;margin-left:6px}
+.tagline{display:block;color:var(--ye2);font-size:.8rem;font-weight:600;letter-spacing:.3px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{background:#ffffff14;border:1px solid #ffffff22;color:#fff;padding:8px 15px;border-radius:999px;font:inherit;font-size:.95rem;cursor:pointer;transition:.2s}
+nav button:hover{background:#ffffff2e;transform:translateY(-1px)}
+nav button.on{background:var(--ye);color:var(--moss);border-color:var(--ye);font-weight:700;box-shadow:0 2px 10px #f4c43066}
+/* ---------- Layout ---------- */
+main{position:relative;z-index:1;flex:1;width:100%;max-width:1080px;margin:0 auto;padding:20px 14px 48px}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ye);border-radius:14px;padding:16px 20px;margin:14px 0;box-shadow:0 4px 14px #3f4f1c14}
+.bar,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+select,input[type=text],input[type=date],input:not([type]),input[type=number]{padding:9px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;min-width:0;transition:.15s}
+select:focus,input:focus{outline:none;border-color:var(--moss3);box-shadow:0 0 0 3px #f4c43055}
+.btn{background:linear-gradient(135deg,var(--moss2),var(--moss));color:#fff;border:0;padding:10px 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 10px #3f4f1c33;transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #3f4f1c44}
+.btn.alt{background:var(--ye3);color:var(--moss);border:1.5px solid var(--ye);box-shadow:none}
+.btn:disabled{opacity:.4;transform:none}
+h2,h3{color:var(--pr2)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--bd);flex-wrap:wrap}
+.tab{background:none;border:0;padding:10px 16px;font:inherit;color:var(--mu);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px;border-radius:8px 8px 0 0}
+.tab:hover{background:var(--hl)}
+.tab.on{color:var(--pr2);border-color:var(--ye);font-weight:700;background:var(--ye3)}
+.qtext{margin-bottom:10px}
+.opt{display:flex;gap:10px;padding:9px 13px;margin:7px 0;border:1.5px solid var(--bd);border-radius:10px;cursor:pointer;transition:.15s;background:var(--card)}
+.opt:hover{background:var(--ye3);border-color:var(--ye)}
+.opt b{color:var(--moss3)}
+.opt:has(input:checked){background:var(--hl);border-color:var(--moss3)}
+.isi{width:100%;max-width:280px}
+table.tb{border-collapse:collapse;width:100%}table.tb th,table.tb td{border:1px solid var(--bd);padding:7px 10px;text-align:left}
+table.tb th{background:var(--moss2);color:#fff}
+table.tb tr:nth-child(even) td{background:var(--hl)}
+table.tb td input[type=radio]{margin:0 auto;display:block}
+input[type=radio],input[type=checkbox]{accent-color:var(--moss2)}
+.scroll{overflow-x:auto}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;border-left:5px solid}
+.fb.ok{background:#2e7d3218;border-color:var(--ok)}.fb.no{background:#b3261e14;border-color:var(--no)}.fb.part{background:#f4c43030;border-color:var(--wa)}.fb.info{background:var(--ye3);border-color:var(--ye)}
+.formula{background:var(--hl);border-left:4px solid var(--moss3);padding:9px 14px;border-radius:8px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.grid label{display:flex;flex-direction:column;font-size:.88rem;color:var(--mu);gap:4px;font-weight:600}
+.tbar{display:flex;justify-content:space-between;align-items:center}
+.timer{font:800 1.7rem ui-monospace,monospace;color:var(--moss);background:var(--ye);padding:2px 16px;border-radius:10px}
+.navgrid{display:flex;flex-wrap:wrap;gap:5px}
+.navgrid button{width:36px;height:36px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;cursor:pointer}
+.navgrid .done{background:var(--moss2);color:#fff;border-color:var(--moss2)}.navgrid .cur{outline:3px solid var(--ye)}
+.stat{display:flex;gap:12px;flex-wrap:wrap}.stat div{flex:1;min-width:140px;text-align:center;background:var(--ye3);border:1px solid var(--ye);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.7rem;color:var(--pr2)}
+/* ---------- Slide ---------- */
+#stage{position:relative;background:linear-gradient(160deg,var(--card),var(--hl));border:1px solid var(--bd);border-top:6px solid var(--ye);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;aspect-ratio:16/9;min-height:420px;box-shadow:0 8px 26px #3f4f1c22}
+#stage::after{content:'UNGGUL · ISLAMI · GLOBAL';position:absolute;right:18px;bottom:64px;font:700 .8rem Georgia,serif;letter-spacing:.2em;color:var(--moss2);opacity:.35;pointer-events:none}
+#sl-body{flex:1;padding:28px 44px;overflow:auto;font-size:1.3rem}
+.sl-meta{color:var(--mu);font-size:.9rem;margin-bottom:12px}
+.sl-ans{margin-top:14px;padding:10px 16px;background:#2e7d3220;border-left:6px solid var(--ok);border-radius:8px}
+.sl-ctl{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:var(--moss);border-top:3px solid var(--ye);align-items:center}
+.sl-ctl button,.sl-ctl select{padding:8px 14px;border:0;border-radius:9px;background:#ffffff1f;color:#fff;font:inherit;cursor:pointer}
+.sl-ctl select option{color:#222}
+.sl-ctl button:hover{background:#ffffff38}
+.sl-ctl .main{background:var(--ye);color:var(--moss);font-weight:800;margin-left:auto}
+#stage:fullscreen{border-radius:0;aspect-ratio:auto}#stage:fullscreen #sl-body{font-size:1.9rem;padding:48px 8vw}
+/* ---------- Media soal (gambar & PDF) ---------- */
+.qimg{display:block;max-width:100%;height:auto;margin:10px auto;border-radius:10px;border:1px solid var(--bd);background:#fff;cursor:zoom-in}
+.opt .qimg{max-height:170px;margin:4px 0;width:auto}
+.qpdfwrap{margin:10px 0}.qpdf{width:100%;height:min(70vh,560px);border:1px solid var(--bd);border-radius:10px;background:#fff}
+.pdflink{display:inline-block;margin-top:4px;font-size:.88rem;color:var(--pr2);font-weight:600}
+#sl-body .qimg{max-height:46vh;object-fit:contain}#sl-body .qpdf{height:52vh}
+#stage:fullscreen #sl-body .qimg{max-height:58vh}#stage:fullscreen #sl-body .qpdf{height:62vh}
+#lb{position:fixed;inset:0;z-index:100;background:#000c;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
+#lb img{max-width:96vw;max-height:94vh;border-radius:8px;background:#fff}
+/* Logo & identitas pada layar slide (ikut tampil saat fullscreen) */
+.sl-brand{position:absolute;top:12px;right:18px;z-index:3;display:flex;align-items:center;gap:10px;pointer-events:none}
+.sl-brand img,.sl-logo-fb{width:56px;height:56px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;border:3px solid var(--ye);box-shadow:0 3px 10px #0003;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.sl-brand-tx{display:flex;flex-direction:column;text-align:right;line-height:1.25;color:var(--pr2);font-size:.9rem}
+.sl-brand-tx small{color:var(--mu);font-size:.72rem}
+#stage #sl-body{padding-top:76px}
+#stage:fullscreen .sl-brand{top:22px;right:34px;gap:16px}
+#stage:fullscreen .sl-brand img,#stage:fullscreen .sl-logo-fb{width:92px;height:92px;border-width:4px}
+#stage:fullscreen .sl-brand-tx{font-size:1.35rem}#stage:fullscreen .sl-brand-tx small{font-size:1rem}
+#stage:fullscreen #sl-body{padding-top:130px}
+@media(max-width:700px){.sl-brand-tx{display:none}.sl-brand img,.sl-logo-fb{width:42px;height:42px}#stage #sl-body{padding-top:62px}}
+/* ---------- Visualisasi data & geometri ---------- */
+figure.vz{margin:12px auto;text-align:center;max-width:620px}
+figure.vz figcaption{font-weight:700;color:var(--pr2);margin-bottom:6px;font-size:.95rem}
+.vz-svg{width:100%;height:auto;max-height:340px;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px}
+.vz-tb{max-width:560px;margin:0 auto}.vz-tb td,.vz-tb th{text-align:center!important}
+.vz-lg{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.85rem;margin-top:4px}
+.vz-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#sl-body figure.vz{max-width:560px}#sl-body .vz-svg{max-height:38vh}#stage:fullscreen #sl-body .vz-svg{max-height:46vh}
+/* ---------- Footer ---------- */
+footer{position:relative;z-index:1;margin-top:auto;background:linear-gradient(120deg,var(--moss),#2f3d14);color:#e8efcf;border-top:4px solid var(--ye);text-align:center;padding:18px 16px 20px}
+footer .ft-wm{font:800 .95rem Georgia,serif;letter-spacing:.35em;color:var(--ye);margin-bottom:6px}
+footer p{margin:2px 0;font-size:.85rem;opacity:.9}
+footer b{color:var(--ye2)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,12px);width:max-content;max-width:min(92vw,560px);background:#2f3d14;color:#fff;border-left:6px solid var(--ye);padding:12px 20px;border-radius:12px;box-shadow:0 10px 30px #000a;font-size:.95rem;line-height:1.5;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s;z-index:500}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#toast.bad{background:#7a1f16;border-color:#ffb4a8}
+@media(max-width:700px){.hd{padding:8px 12px}nav{margin-left:0;width:100%}nav button{flex:1 1 auto;padding:7px 10px;font-size:.85rem}#sl-body{padding:16px;font-size:1.05rem}.sl-ctl .main{margin-left:0}.brand h1{font-size:1.05rem}.logo,.logo-fb{width:44px;height:44px}}
+@media print{header,footer,.wm,.sl-ctl{display:none}}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"><span>UNGGUL · ISLAMI · GLOBAL</span></div>
+<header>
+  <div class="hd">
+    <div class="brand">
+      <img class="logo" alt="Logo SMA S Al Kautsar" referrerpolicy="no-referrer"
+        src="https://drive.google.com/thumbnail?id=1d698Ummdjz0mjcv4LZ6UUw-Vm7wwhoau&sz=w200"
+        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-fb',textContent:'🎓'}))">
+      <div>
+        <h1>UTBK-SNBT Belajar <small>PU · PK · PM</small></h1>
+        <span class="tagline">Program P3AS · SMA S Al Kautsar Bandar Lampung</span>
+      </div>
+    </div>
+    <nav>
+      <button data-v="materi" class="on">📘 Materi</button>
+      <button data-v="slide">🖥️ Slide</button>
+      <button data-v="latihan">✏️ Latihan</button>
+      <button data-v="tryout">⏱️ Tryout</button>
+      <button data-v="absensi">🗓️ Absensi</button>
+    </nav>
+  </div>
+</header>
+<main>
+
+<!-- ========== MATERI ========== -->
+<section id="v-materi" class="view">
+  <div class="bar">
+    <select id="m-sub"></select><select id="m-top"></select>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-t="m-teori">Teori & Konsep</button>
+    <button class="tab" data-t="m-contoh">Contoh Soal & Pembahasan</button>
+    <button class="tab" data-t="m-gen">Generator Soal Tambahan</button>
+  </div>
+  <div id="m-teori" class="pane card"></div>
+  <div id="m-contoh" class="pane" hidden></div>
+  <div id="m-gen" class="pane" hidden>
+    <div class="bar">
+      <select id="g-lv"><option>mudah</option><option selected>sedang</option><option>sulit</option></select>
+      <button class="btn" onclick="genLocal()">🎲 Generate Soal</button>
+    </div>
+    <div id="g-box" class="card" hidden>
+      <div id="g-q"></div>
+      <div class="row"><button class="btn" onclick="genCek()">Periksa</button><button class="btn alt" onclick="genPemb()">Lihat Pembahasan</button></div>
+      <div id="g-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE ========== -->
+<section id="v-slide" class="view" hidden>
+  <div class="bar">
+    <select id="s-sub"></select><select id="s-top"></select>
+    <select id="s-src"><option value="bank">Bank soal (Spreadsheet)</option><option value="gen">Hasil generate (8 slide)</option></select>
+    <select id="s-lv"><option>mudah</option><option selected>sedang</option><option>sulit</option></select>
+    <button class="btn" onclick="slideStart()">▶ Mulai</button>
+  </div>
+  <div id="stage" hidden>
+    <div class="sl-brand">
+      <span class="sl-brand-tx"><b>Program P3AS</b><small>SMA S Al Kautsar Bandar Lampung</small></span>
+      <img alt="Logo SMA S Al Kautsar" referrerpolicy="no-referrer"
+        src="https://drive.google.com/thumbnail?id=1d698Ummdjz0mjcv4LZ6UUw-Vm7wwhoau&sz=w300"
+        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sl-logo-fb',textContent:'🎓'}))">
+    </div>
+    <div id="sl-body"></div>
+    <div class="sl-ctl">
+      <button onclick="slideGo(-1)">◀ Sebelumnya</button>
+      <button id="sl-rev" class="main" onclick="slideReveal()">Tampilkan Jawaban ▸</button>
+      <button onclick="slideGo(1)">Berikutnya ▶</button>
+      <select id="sl-jump" onchange="si=+this.value;st=0;slideRender()"></select>
+      <button onclick="slideFS()">⛶ Fullscreen</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LATIHAN ========== -->
+<section id="v-latihan" class="view" hidden>
+  <div class="bar">
+    <select id="l-kelas"></select><select id="l-nama"></select>
+    <select id="l-sub"></select><select id="l-top"></select>
+    <select id="l-tipe"><option value="">Semua tipe</option><option value="PG">Pilihan Ganda</option><option value="TB">Tabel Benar-Salah</option><option value="PQ">P vs Q</option><option value="KD">Kecukupan Data</option><option value="ISIAN">Isian Singkat</option></select>
+    <input id="l-n" type="number" value="10" min="1" max="50" style="width:70px" title="Jumlah soal">
+    <button class="btn" onclick="latStart()">Mulai Latihan</button>
+  </div>
+  <div id="l-list"></div>
+  <div id="l-sum" class="card" hidden></div>
+</section>
+
+<!-- ========== TRYOUT ========== -->
+<section id="v-tryout" class="view" hidden>
+  <div id="t-setup" class="card">
+    <h2>Simulasi Tryout UTBK-SNBT</h2>
+    <p>Pilih <b>Semua subtes</b> untuk paket lengkap <b>PU → PK → PM</b>, atau pilih subtes/topik tertentu. Ada timer per subtes, otomatis lanjut saat waktu habis. Skor dihitung dengan IRT 2PL (estimasi θ metode EAP), skala 200–1000.</p>
+    <div class="bar"><select id="t-kelas"></select><select id="t-nama"></select></div>
+    <div class="bar"><select id="t-sub"></select><select id="t-top"></select><button class="btn" onclick="toStart()">Mulai Tryout</button></div>
+  </div>
+  <div id="t-run" hidden>
+    <div class="card tbar"><b id="t-title"></b><span class="timer" id="t-timer">00:00</span></div>
+    <div id="t-nav" class="navgrid"></div>
+    <div class="card"><div id="t-q"></div></div>
+    <div class="row"><button id="t-prev" class="btn alt" onclick="toGo(tq-1)">◀ Sebelumnya</button><button id="t-next" class="btn" onclick="toNext()">Berikut ▸</button></div>
+  </div>
+  <div id="t-result" hidden></div>
+</section>
+
+<!-- ========== ABSENSI ========== -->
+<section id="v-absensi" class="view" hidden>
+  <div class="card">
+    <div class="grid">
+      <label>Tanggal<input type="date" id="a-tgl"></label>
+      <label>Kelas / Rombel<select id="a-kelas" onchange="abLoad()"></select></label>
+      <label>Subtes / Materi KBM<select id="a-materi"></select><input id="a-materi2" type="text" placeholder="Tulis materi sendiri" hidden></label>
+      <label>Guru / Pengajar<select id="a-guru"><option value="">— pilih guru —</option></select></label>
+    </div>
+  </div>
+  <div class="card" id="a-box" hidden>
+    <div class="row"><button class="btn alt" onclick="abAll()">✔ Tandai Semua Hadir</button></div>
+    <div class="scroll"><table class="tb" id="a-tbl"></table></div>
+    <div class="row"><button class="btn" onclick="abSave()">💾 Simpan Absensi</button></div>
+    <div id="a-rekap"></div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="ft-wm">UNGGUL · ISLAMI · GLOBAL</div>
+  <p>Hak Cipta &copy; <span id="yr">2026</span> <b>Program P3AS SMA S Al Kautsar Bandar Lampung</b>. Seluruh hak dilindungi.</p>
+  <p>Materi, soal, dan sistem penilaian aplikasi ini hanya untuk keperluan pembelajaran peserta didik.</p>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<div id="toast"></div>
+<script>
+/* ================= Konstanta & util ================= */
+const OPSI_PQ=['P &gt; Q','P &lt; Q','P = Q','Hubungan P dan Q tidak dapat ditentukan'];
+const OPSI_KD=['Pernyataan (1) SAJA cukup, pernyataan (2) tidak cukup','Pernyataan (2) SAJA cukup, pernyataan (1) tidak cukup','DUA pernyataan BERSAMA-SAMA cukup, tetapi SATU pernyataan SAJA tidak cukup','Pernyataan (1) SAJA cukup dan pernyataan (2) SAJA juga cukup','Pernyataan (1) dan (2) BERSAMA-SAMA tidak cukup'];
+const TIPE_NAMA={PG:'Pilihan Ganda',TB:'Benar-Salah',PQ:'Hubungan P dan Q',KD:'Kecukupan Data',ISIAN:'Isian Singkat'};
+const SUBNAMA={PU:'Penalaran Umum',PK:'Pengetahuan Kuantitatif',PM:'Penalaran Matematika'};
+const TOPIK={PU:['Penalaran Deduktif','Penalaran Induktif','Penalaran Kuantitatif'],PK:['Aljabar & Fungsi','Geometri','Kecukupan Data','Kuantitas P vs Q'],PM:['Pemodelan Kontekstual','Interpretasi Data/Grafik','Geometri Terapan']};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* ============ KONFIGURASI BACKEND ============
+   Isi dengan URL Web App Google Apps Script (Deploy > Manage deployments > URL berakhiran /exec).
+   Jika file ini dibuka dari dalam Apps Script sendiri, nilai ini diabaikan. */
+const API_URL='ISI_URL_WEB_APP_APPS_SCRIPT_/exec';
+const inGAS=typeof google!=='undefined'&&google.script&&google.script.run;
+const gs=(fn,...a)=>inGAS
+  ?new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))
+  :(API_URL.indexOf('ISI_URL')===0
+    ?Promise.reject(new Error('API_URL belum diisi. Buka index.html lalu isi URL Web App Apps Script (berakhiran /exec).'))
+    :fetch(API_URL,{method:'POST',body:JSON.stringify({fn:fn,args:a})})  // tanpa header khusus -> tidak memicu preflight CORS
+      .then(r=>r.text())
+      .then(t=>{let j;try{j=JSON.parse(t);}catch(e){throw new Error('Respons server tidak valid. Pastikan URL web app benar dan akses diatur "Anyone".');}
+        if(!j.ok)throw new Error(j.error);return j.data;}));
+const mj=el=>{try{window.MathJax&&MathJax.typesetPromise&&MathJax.typesetPromise([el||document.body]);}catch(e){}};
+let _tt;const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.classList.toggle('bad',!!bad);t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),bad?7000:2800);};
+const err=e=>{let m=String(e&&e.message?e.message:e).replace(/^(Error:\s*)+/,'');if(m.length>240)m=m.slice(0,240)+'…';toast(m,true);};
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[rnd(0,a.length-1)],K=l=>({mudah:1,sedang:2,sulit:3}[l]||2);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+
+/* ================= Navigasi & selector ================= */
+function show(v){$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
+$$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function ddSubTop(subId,topId,semua,cb){ // pilihan awal kosong: "Pilih Subtes" / "Pilih Topik"
+  const S=$(subId),T=$(topId);
+  S.innerHTML='<option value="">— Pilih Subtes —</option>'+Object.keys(SUBNAMA).map(k=>`<option value="${k}">${k} – ${SUBNAMA[k]}</option>`).join('');
+  const f=()=>{T.innerHTML='<option value="">— Pilih Topik —</option>'+(S.value?(semua?'<option value="*">Semua topik</option>':'')+TOPIK[S.value].map(t=>`<option>${t}</option>`).join(''):'');cb&&cb();};
+  S.onchange=f;T.onchange=()=>cb&&cb();f();
+}
+function tryoutDropdown(){
+  const S=$('#t-sub'),T=$('#t-top');
+  S.innerHTML='<option value="">— Pilih Subtes —</option><option value="*">Semua subtes (PU · PK · PM)</option>'+Object.keys(SUBNAMA).map(k=>`<option value="${k}">${k} – ${SUBNAMA[k]}</option>`).join('');
+  const f=()=>{T.innerHTML=S.value==='*'?'<option value="*">Semua topik</option>':'<option value="">— Pilih Topik —</option>'+(S.value?'<option value="*">Semua topik</option>'+TOPIK[S.value].map(t=>`<option>${t}</option>`).join(''):'');};
+  S.onchange=f;f();
+}
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));$$('.pane').forEach(p=>p.hidden=p.id!==b.dataset.t);mj();});
+
+/* ================= Render & jawaban soal (dipakai semua menu) ================= */
+const opsList=q=>q.Tipe=='PQ'?OPSI_PQ:q.Tipe=='KD'?OPSI_KD:(q.Opsi||[]);
+function renderQ(q,host,pre){
+  let h=`<div class="qtext">${q.Soal}</div>${vizAll(q.Visual)}`;
+  if(q.Tipe=='TB')h+='<div class="scroll"><table class="tb"><tr><th>Pernyataan</th><th>Benar</th><th>Salah</th></tr>'+q.Opsi.map((s,i)=>`<tr><td>${s}</td><td><input type="radio" name="${pre}s${i}" value="B"></td><td><input type="radio" name="${pre}s${i}" value="S"></td></tr>`).join('')+'</table></div>';
+  else if(q.Tipe=='ISIAN')h+=`<input class="isi" type="text" inputmode="decimal" placeholder="Ketik jawaban (angka)" id="${pre}isi">`;
+  else h+=opsList(q).map((o,i)=>`<label class="opt"><input type="radio" name="${pre}o" value="${'ABCDE'[i]}"><b>${'ABCDE'[i]}.</b><span>${o}</span></label>`).join('');
+  host.innerHTML=h;mj(host);
+}
+function getAns(q,pre){
+  if(q.Tipe=='TB'){const r=q.Opsi.map((_,i)=>(document.querySelector(`input[name="${pre}s${i}"]:checked`)||{}).value);return r.every(x=>x)?r.join(','):'';}
+  if(q.Tipe=='ISIAN')return(document.getElementById(pre+'isi').value||'').trim();
+  const c=document.querySelector(`input[name="${pre}o"]:checked`);return c?c.value:'';
+}
+function setAns(q,pre,v){
+  if(!v)return;
+  if(q.Tipe=='TB')v.split(',').forEach((x,i)=>{const e=document.querySelector(`input[name="${pre}s${i}"][value="${x}"]`);if(e)e.checked=true;});
+  else if(q.Tipe=='ISIAN')document.getElementById(pre+'isi').value=v;
+  else{const e=document.querySelector(`input[name="${pre}o"][value="${v}"]`);if(e)e.checked=true;}
+}
+function gradeLocal(q,a){
+  a=String(a||'');if(!a)return 0;
+  if(q.Tipe=='TB'){const k=q.Kunci.split(','),u=a.split(',');return k.filter((x,i)=>x==u[i]).length/k.length;}
+  if(q.Tipe=='ISIAN')return Math.abs(parseFloat(a.replace(',','.'))-parseFloat(String(q.Kunci).replace(',','.')))<1e-6?1:0;
+  return a==q.Kunci?1:0;
+}
+const kunciTxt=q=>q.Tipe=='TB'?q.Kunci.split(',').map((x,i)=>`${i+1}${x}`).join(' · '):q.Kunci;
+const fbHtml=(frac,kunci,pemb)=>`<div class="fb ${frac==1?'ok':frac>0?'part':'no'}">${frac==1?'✔ Benar':frac>0?'◐ Sebagian benar':'✘ Salah'} · Kunci: <b>${kunci}</b><div>${pemb||''}</div></div>`;
+
+/* ================= Visualisasi data & geometri (tabel / grafik / bangun datar) =================
+   Format kolom "Visual" di Bank_Soal (satu visual per baris), pemisah bidang "|":
+     tabel | Judul | Kolom1,Kolom2,Kolom3; a,b,c; d,e,f            (baris dipisah ;  sel dipisah , )
+     bar   | Judul | Jan=40; Feb=50; Mar=45 | satuan                 (diagram batang)
+     bar   | Judul | Jan=40,35; Feb=50,45 | satuan | Kelas A,Kelas B (batang berkelompok + legenda)
+     garis | Judul | Jan=40; Feb=50; Mar=45 | satuan                 (diagram garis)
+     pie   | Judul | A=30; B=50; C=20                               (diagram lingkaran)
+     siku  | Judul | alas=3 m; tinggi=? ; miring=5 m                 (segitiga siku-siku)
+     segitiga | Judul | alas=8 cm; tinggi=6 cm
+     persegipanjang | Judul | p=12 cm; l=6 cm; diagonal=?
+     trapesium | Judul | a=6 cm; b=10 cm; t=4 cm
+     lingkaran | Judul | r=7 cm; sudut=90   (sudut opsional = juring; d=14 cm untuk diameter)
+   Gunakan titik untuk desimal. Tanda "?" ditampilkan sebagai nilai yang dicari. */
+const PAL=['#556b2f','#f4c430','#3f8f8f','#c0563b','#7a5aa6'];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const num=t=>{const m=String(t).replace(',','.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN;};
+const items=t=>String(t||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const i=x.indexOf('=');return i<0?[x,'']:[x.slice(0,i).trim(),x.slice(i+1).trim()];});
+const kvObj=t=>Object.fromEntries(items(t).map(([k,v])=>[k.toLowerCase(),v]));
+const niceMax=v=>{const e=Math.pow(10,Math.floor(Math.log10(v||1))),f=v/e;return(f<=1?1:f<=2?2:f<=5?5:10)*e;};
+const legendHtml=l=>l?'<div class="vz-lg">'+String(l).split(',').map((x,i)=>`<span><i style="background:${PAL[i%5]}"></i>${esc(x.trim())}</span>`).join('')+'</div>':'';
+function vzTable(data){
+  const rows=String(data).split(';').map(r=>r.split(',').map(c=>c.trim())).filter(r=>r.join(''));
+  return '<div class="scroll"><table class="tb vz-tb">'+rows.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')+'</tr>').join('')+'</table></div>';
+}
+function vzChart(kind,data,unit,legend){
+  const rows=items(data).map(([k,v])=>[k,String(v).split(',').map(num)]);
+  const ns=Math.max(...rows.map(r=>r[1].length)),W=540,H=300,L=54,R=16,T=20,B=44,pw=W-L-R,ph=H-T-B,n=rows.length,slot=pw/n;
+  const mx=niceMax(Math.max(...rows.flatMap(r=>r[1].filter(x=>!isNaN(x))),1)),y=v=>T+ph-v/mx*ph;
+  let g=`<svg class="vz-svg" viewBox="0 0 ${W} ${H}" role="img">`;
+  for(let i=0;i<=5;i++){const v=mx/5*i;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="${L-6}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="currentColor">${+v.toFixed(2)}</text>`;}
+  g+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}" stroke="currentColor" opacity=".5"/><line x1="${L}" x2="${W-R}" y1="${T+ph}" y2="${T+ph}" stroke="currentColor" opacity=".5"/>`;
+  rows.forEach((r,i)=>{
+    const cx=L+slot*i+slot/2;
+    g+=`<text x="${cx}" y="${T+ph+17}" font-size="12" text-anchor="middle" fill="currentColor">${esc(r[0])}</text>`;
+    if(kind=='bar'){const bw=Math.min(46,slot*.7/ns);r[1].forEach((v,s)=>{const x=cx-bw*ns/2+bw*s;g+=`<rect x="${x}" y="${y(v)}" width="${bw-2}" height="${T+ph-y(v)}" rx="3" fill="${PAL[s%5]}"/><text x="${x+(bw-2)/2}" y="${y(v)-4}" font-size="11" text-anchor="middle" fill="currentColor">${v}</text>`;});}
+  });
+  if(kind=='line')for(let s=0;s<ns;s++){const pts=rows.map((r,i)=>[L+slot*i+slot/2,y(r[1][s]||0),r[1][s]]);
+    g+=`<polyline fill="none" stroke="${PAL[s%5]}" stroke-width="3" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${PAL[s%5]}"/><text x="${p[0]}" y="${p[1]-9}" font-size="11" text-anchor="middle" fill="currentColor">${p[2]}</text>`).join('');}
+  if(unit)g+=`<text x="12" y="${T+ph/2}" font-size="11" fill="currentColor" text-anchor="middle" transform="rotate(-90 12 ${T+ph/2})">${esc(unit)}</text>`;
+  return g+'</svg>'+legendHtml(legend);
+}
+function vzPie(data){
+  const it=items(data).map(([k,v])=>[k,num(v)]),tot=it.reduce((a,b)=>a+b[1],0),cx=120,cy=120,r=100;
+  let a0=-Math.PI/2,g='<svg class="vz-svg" viewBox="0 0 470 240" role="img">';
+  it.forEach(([k,v],i)=>{
+    const a1=a0+v/tot*2*Math.PI,x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1),am=(a0+a1)/2;
+    g+=`<path d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${v/tot>.5?1:0} 1 ${x1},${y1} Z" fill="${PAL[i%5]}" stroke="#fff" stroke-width="2"/>`
+      +`<text x="${cx+r*.62*Math.cos(am)}" y="${cy+r*.62*Math.sin(am)+4}" font-size="12" font-weight="700" text-anchor="middle" fill="#222">${Math.round(v/tot*1000)/10}%</text>`
+      +`<rect x="250" y="${30+i*26}" width="14" height="14" rx="3" fill="${PAL[i%5]}"/><text x="272" y="${42+i*26}" font-size="13" fill="currentColor">${esc(k)} (${v})</text>`;a0=a1;});
+  return g+'</svg>';
+}
+function vzGeo(kind,data){
+  const o=kvObj(data),lab=(k,d)=>esc(o[k]!==undefined?o[k]:(d||'')),has=k=>o[k]!==undefined;
+  const sv=(w,h,b)=>`<svg class="vz-svg" viewBox="0 0 ${w} ${h}" role="img">${b}</svg>`;
+  const T=(x,y,t,a)=>`<text x="${x}" y="${y}" font-size="14" font-weight="600" text-anchor="${a||'middle'}" fill="currentColor">${t}</text>`;
+  const F='fill="#f4c43055" stroke="#556b2f" stroke-width="2.5"',D='stroke="#c0563b" stroke-width="2" stroke-dasharray="6 4"';
+  if(kind=='siku'){
+    let a=num(o.alas),t=num(o.tinggi),m=num(o.miring);
+    if(isNaN(a)&&!isNaN(t)&&!isNaN(m))a=Math.sqrt(m*m-t*t);
+    if(isNaN(t)&&!isNaN(a)&&!isNaN(m))t=Math.sqrt(m*m-a*a);
+    if(isNaN(a)&&isNaN(t)&&!isNaN(m)){a=m*.8;t=m*.6;}
+    if(isNaN(a)||isNaN(t)){a=4;t=3;}
+    const s=Math.min(260/a,170/t),W=a*s,H=t*s,x0=60,y0=24+H;
+    return sv(430,y0+38,`<path d="M${x0},${y0} L${x0+W},${y0} L${x0},${y0-H} Z" ${F}/><path d="M${x0},${y0-14}h14v14" fill="none" stroke="#556b2f" stroke-width="2"/>`
+      +T(x0+W/2,y0+24,lab('alas'))+T(x0-10,y0-H/2+5,lab('tinggi'),'end')+T(x0+W/2+16,y0-H/2-6,lab('miring'),'start'));
+  }
+  if(kind=='persegipanjang'){
+    let p=num(o.p),l=num(o.l);if(isNaN(p)||isNaN(l)){p=3;l=2;}
+    const s=Math.min(280/p,150/l),W=p*s,H=l*s,x0=56,y0=20;
+    return sv(430,y0+H+40,`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" ${F}/>`+T(x0+W/2,y0+H+24,lab('p'))+T(x0-10,y0+H/2+5,lab('l'),'end')
+      +(has('diagonal')?`<line x1="${x0}" y1="${y0}" x2="${x0+W}" y2="${y0+H}" ${D}/>`+T(x0+W/2+10,y0+H/2-10,lab('diagonal'),'start'):''));
+  }
+  if(kind=='segitiga'){
+    let a=num(o.alas),t=num(o.tinggi);if(isNaN(a)||isNaN(t)){a=4;t=3;}
+    const s=Math.min(280/a,170/t),W=a*s,H=t*s,x0=50,y0=24+H,ax=x0+W*.35;
+    return sv(430,y0+38,`<path d="M${x0},${y0} L${x0+W},${y0} L${ax},${y0-H} Z" ${F}/><line x1="${ax}" y1="${y0-H}" x2="${ax}" y2="${y0}" ${D}/><path d="M${ax},${y0-12}h12v12" fill="none" stroke="#c0563b"/>`
+      +T(x0+W/2,y0+24,lab('alas'))+T(ax+8,y0-H/2,lab('tinggi'),'start'));
+  }
+  if(kind=='trapesium'){
+    let a=num(o.a),b=num(o.b),t=num(o.t);if(isNaN(a)||isNaN(b)||isNaN(t)){a=3;b=5;t=2;}
+    const s=Math.min(300/Math.max(a,b),150/t),A=a*s,B=b*s,H=t*s,x0=50,y0=24,off=(B-A)/2;
+    return sv(430,y0+H+40,`<path d="M${x0+off},${y0} L${x0+off+A},${y0} L${x0+B},${y0+H} L${x0},${y0+H} Z" ${F}/><line x1="${x0+off}" y1="${y0}" x2="${x0+off}" y2="${y0+H}" ${D}/>`
+      +T(x0+off+A/2,y0-7,lab('a'))+T(x0+B/2,y0+H+24,lab('b'))+T(x0+off+8,y0+H/2+5,lab('t'),'start'));
+  }
+  if(kind=='lingkaran'){
+    const cx=140,cy=125,r=95,sd=num(o.sudut);let b=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#556b2f" stroke-width="2.5"/>`;
+    if(!isNaN(sd)){const th=sd*Math.PI/180;b+=`<path d="M${cx},${cy} L${cx+r},${cy} A${r},${r} 0 ${sd>180?1:0} 1 ${cx+r*Math.cos(th)},${cy+r*Math.sin(th)} Z" ${F}/>`+T(cx+34*Math.cos(th/2)+8,cy+34*Math.sin(th/2)+5,sd+'°');}
+    b+=`<circle cx="${cx}" cy="${cy}" r="3.5" fill="#556b2f"/>`;
+    if(has('d'))b+=`<line x1="${cx-r}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#c0563b" stroke-width="2"/>`+T(cx,cy+r+22,'d = '+lab('d'));
+    else b+=`<line x1="${cx}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#c0563b" stroke-width="2"/>`+T(cx+r/2,cy-8,'r = '+lab('r'));
+    return sv(430,260,b);
+  }
+  return '';
+}
+function viz1(line){
+  const f=line.split('|').map(x=>x.trim()),kind=(f[0]||'').toLowerCase(),title=f[1]||'',data=f[2]||'',unit=f[3]||'',lg=f[4]||'';let body='';
+  if(kind=='tabel')body=vzTable(data);
+  else if(kind=='bar')body=vzChart('bar',data,unit,lg);
+  else if(kind=='garis'||kind=='line')body=vzChart('line',data,unit,lg);
+  else if(kind=='pie')body=vzPie(data);
+  else if(['siku','persegipanjang','lingkaran','segitiga','trapesium'].includes(kind))body=vzGeo(kind,data);
+  else return '';
+  return `<figure class="vz">${title?`<figcaption>${esc(title)}</figcaption>`:''}${body}</figure>`;
+}
+const vizAll=v=>String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>{try{return viz1(x);}catch(e){return '';}}).join('');
+
+/* ================= MATERI ================= */
+const MATERI={
+'Penalaran Deduktif':{t:`<h3>Penalaran Deduktif</h3><p>Menarik kesimpulan <b>pasti</b> dari premis.</p><div class="formula">Silogisme: Semua A adalah B; Semua B adalah C ⇒ Semua A adalah C.<br>Implikasi: \\(p\\to q\\) ≡ \\(\\neg q\\to\\neg p\\) (kontraposisi). Konvers \\(q\\to p\\) dan invers \\(\\neg p\\to\\neg q\\) <b>tidak</b> ekuivalen.</div><p><b>Strategi:</b> gambar diagram Venn, ubah kalimat "jika–maka" ke simbol, cek tiap opsi apakah <i>pasti</i> benar.</p>`,c:[['Semua atlet itu disiplin. Sebagian orang disiplin adalah pengusaha. Apakah pasti ada atlet yang pengusaha?','Tidak pasti. Himpunan atlet ⊂ disiplin, tetapi pengusaha yang disiplin belum tentu beririsan dengan atlet.']]},
+'Penalaran Induktif':{t:`<h3>Penalaran Induktif</h3><p>Menemukan pola/aturan dari data, lalu memperluasnya.</p><div class="formula">Aritmetika: selisih tetap \\(b\\). Geometri: rasio tetap \\(r\\). Selisih bertingkat: hitung selisih tingkat 1, 2, ...</div><p><b>Strategi:</b> cek selisih, rasio, kuadrat/kubik, lalu pola dua barisan selang-seling.</p>`,c:[['Lanjutkan pola: 4, 7, 12, 19, 28, ...','Selisih 3, 5, 7, 9 (naik 2) → selisih berikutnya 11, sehingga suku berikutnya 28+11 = <b>39</b>.']]},
+'Penalaran Kuantitatif':{t:`<h3>Penalaran Kuantitatif</h3><p>Soal cerita bilangan: perbandingan, umur, usia, laju, persentase.</p><div class="formula">Perbandingan \\(a:b\\) dengan jumlah \\(T\\): bagian pertama = \\(\\frac{a}{a+b}T\\).</div><p><b>Strategi:</b> misalkan variabel, terjemahkan kalimat ke persamaan, hindari menghitung yang tidak perlu.</p>`,c:[['Umur Ali dua kali umur Budi. Lima tahun lagi jumlah umur mereka 40. Umur Ali sekarang?','\\(A=2B\\); \\((A+5)+(B+5)=40\\) → \\(3B=30\\), \\(B=10\\), \\(A=\\)<b>20</b>.']]},
+'Aljabar & Fungsi':{t:`<h3>Aljabar & Fungsi</h3><div class="formula">Puncak parabola \\(f(x)=ax^2+bx+c\\): \\(x_p=-\\frac{b}{2a}\\), \\(f_{min/maks}=c-\\frac{b^2}{4a}\\).<br>Diskriminan \\(D=b^2-4ac\\).</div><p><b>Strategi:</b> substitusi, faktorisasi, dan manfaatkan sifat fungsi (naik/turun, simetri).</p>`,c:[['Nilai minimum \\(f(x)=x^2-4x+3\\) adalah ...','\\(x_p=2\\), \\(f(2)=4-8+3=\\)<b>−1</b>.']]},
+'Geometri':{t:`<h3>Geometri</h3><div class="formula">Lingkaran: \\(L=\\pi r^2\\), \\(K=2\\pi r\\). Juring: \\(\\frac{\\alpha}{360^\\circ}\\pi r^2\\). Segitiga: \\(\\frac12 a t\\). Pythagoras: \\(a^2+b^2=c^2\\).</div><p><b>Strategi:</b> gambar sketsa, tandai ukuran, cari hubungan antar bangun.</p>`,c:[['Luas juring lingkaran berjari-jari 7 dengan sudut pusat 90° adalah ...','\\(\\frac14\\pi\\cdot49=\\frac{49\\pi}{4}\\).']]},
+'Kecukupan Data':{t:`<h3>Kecukupan Data</h3><p>Tentukan apakah pernyataan (1) dan (2) <b>cukup</b> menjawab pertanyaan (bukan mencari nilainya).</p><div class="formula">A: (1) saja cukup · B: (2) saja cukup · C: keduanya bersama cukup, satu tidak · D: masing-masing cukup · E: tidak cukup.</div><p><b>Strategi:</b> uji (1) sendiri → uji (2) sendiri → uji gabungan. Banyaknya persamaan ≥ banyaknya variabel belum tentu cukup (cek ketergantungan).</p>`,c:[['Berapakah \\(x\\)? (1) \\(x+y=7\\) (2) \\(x-y=1\\)','(1) saja: banyak solusi. (2) saja: banyak solusi. Bersama: \\(x=4\\). Jawaban <b>C</b>.']]},
+'Kuantitas P vs Q':{t:`<h3>Hubungan Kuantitas P dan Q</h3><div class="formula">A: P &gt; Q · B: P &lt; Q · C: P = Q · D: tidak dapat ditentukan.</div><p><b>Strategi:</b> hitung \\(P-Q\\) bila memungkinkan; uji nilai berbeda (negatif, 0, pecahan, besar). Jika hasil berbeda antar nilai uji → D.</p>`,c:[['\\(x\\) real. P = \\(x^2\\), Q = \\(x\\).','Uji \\(x=2\\): P&gt;Q. Uji \\(x=0{,}5\\): P&lt;Q. Hasil berubah → <b>D</b>.']]},
+'Pemodelan Kontekstual':{t:`<h3>Pemodelan Kontekstual</h3><p>Ubah situasi nyata menjadi model matematika.</p><div class="formula">Langkah: (1) identifikasi variabel, (2) tulis persamaan/pertidaksamaan, (3) selesaikan, (4) cek kewajaran satuan & batas.</div><p><b>Strategi:</b> perhatikan kata kunci ("paling banyak" ≤, "sedikitnya" ≥, "per", "lebih dari").</p>`,c:[['Tarif parkir Rp3.000 jam pertama, Rp2.000 tiap jam berikutnya. Dengan Rp15.000, maksimal parkir berapa jam?','\\(3.000+2.000(n-1)\\le15.000\\) → \\(n-1\\le6\\) → \\(n=\\)<b>7</b> jam.']]},
+'Interpretasi Data/Grafik':{t:`<h3>Interpretasi Data / Grafik</h3><div class="formula">Persentase perubahan \\(=\\frac{\\text{baru}-\\text{lama}}{\\text{lama}}\\times100\\%\\). Rata-rata \\(=\\frac{\\sum x}{n}\\).</div><p><b>Strategi:</b> baca judul, sumbu, satuan; bedakan nilai absolut vs persentase; jangan menyimpulkan di luar data.</p>`,c:[['Perhatikan diagram batang berikut. Berapa persen kenaikan penjualan dari Januari ke April?','Jan = 80, Apr = 100. \\(\\frac{100-80}{80}\\times100\\%=25\\%\\).','bar | Penjualan per Bulan | Jan=80; Feb=85; Mar=90; Apr=100 | unit'],['Tabel menunjukkan nilai ulangan 4 siswa. Berapa nilai rata-rata?','Rata-rata = (70+80+90+80)/4 = <b>80</b>.','tabel | Nilai Ulangan | Siswa,A,B,C,D; Nilai,70,80,90,80']]},
+'Geometri Terapan':{t:`<h3>Geometri Terapan</h3><div class="formula">Pythagoras, kesebangunan, luas/volume bangun komposit, skala peta.</div><p><b>Strategi:</b> pisahkan bangun komposit menjadi bangun dasar; pakai tripel Pythagoras (3-4-5, 5-12-13, 8-15-17).</p>`,c:[['Tangga 5 m disandarkan ke dinding, kaki tangga 3 m dari dinding. Berapa tinggi ujung tangga?','\\(\\sqrt{5^2-3^2}=4\\) m.','siku | Tangga bersandar | alas=3 m; tinggi=? ; miring=5 m'],['Lantai ruangan 8 m × 6 m. Berapa panjang diagonal lantai?','\\(\\sqrt{8^2+6^2}=\\sqrt{100}=10\\) m.','persegipanjang | Lantai ruangan | p=8 m; l=6 m; diagonal=?'],['Berapa luas trapesium pada gambar?','\\(\\frac{(6+10)\\times4}{2}=32\\) cm².','trapesium | Trapesium | a=6 cm; b=10 cm; t=4 cm']]}
+};
+function loadMateri(){
+  const m=MATERI[$('#m-top').value];
+  if(!m){$('#m-teori').innerHTML='<p style="color:var(--mu)">Pilih subtes dan topik terlebih dahulu untuk menampilkan materi.</p>';$('#m-contoh').innerHTML='';$('#g-box').hidden=true;return;}
+  $('#m-teori').innerHTML=m.t;
+  $('#m-contoh').innerHTML=m.c.map(c=>`<div class="card"><div class="qtext">${c[0]}</div>${vizAll(c[2])}<details><summary><b>Lihat pembahasan</b></summary><div class="fb info">${c[1]}</div></details></div>`).join('');
+  $('#g-box').hidden=true;mj();
+}
+
+/* ---- Generator soal acak (parameter acak) ---- */
+function mkPG(soal,benar,salah,pemb,topik){const all=shuf([benar,...salah.slice(0,4)]);return{Tipe:'PG',Topik:topik,Soal:soal,Opsi:all,Kunci:'ABCDE'[all.indexOf(benar)],Pembahasan:pemb};}
+function near(v,d){const s=new Set();while(s.size<4){const x=v+rnd(-3,3)*d;if(x!==v&&x>0)s.add(x);}return[...s];}
+const GEN={
+'Penalaran Deduktif':l=>{const[p,q]=pick([['hujan deras','jalan banjir'],['lampu merah menyala','kendaraan berhenti'],['siswa lulus ujian','siswa mendapat sertifikat'],['harga BBM naik','ongkos angkutan naik']]);
+  if(rnd(0,1))return mkPG(`Jika ${p}, maka ${q}. Diketahui tidak benar bahwa ${q}. Kesimpulan yang valid adalah ...`,`Tidak benar bahwa ${p}`,[`Benar bahwa ${p}`,`Benar bahwa ${q}`,'Tidak ada kesimpulan yang dapat ditarik',`Benar bahwa ${p} dan ${q}`],'Modus tollens: p→q dan ¬q ⇒ ¬p.','Penalaran Deduktif');
+  return mkPG(`Jika ${p}, maka ${q}. Diketahui bahwa ${p}. Kesimpulan yang valid adalah ...`,`Benar bahwa ${q}`,[`Tidak benar bahwa ${q}`,`Tidak benar bahwa ${p}`,'Tidak ada kesimpulan yang dapat ditarik',`Tidak benar bahwa ${p} dan ${q}`],'Modus ponens: p→q dan p ⇒ q.','Penalaran Deduktif');},
+'Penalaran Induktif':l=>{const s=rnd(1,9),d=rnd(1,3),c=rnd(1,2)*K(l);const t=[s];for(let i=0;i<5;i++)t.push(t[i]+d+i*c);
+  const df=t.slice(1).map((x,i)=>x-t[i]);return mkPG(`Perhatikan pola: ${t.slice(0,5).join(', ')}, ... Bilangan berikutnya adalah ...`,t[5],near(t[5],c),`Selisih berurutan: ${df.join(', ')} (naik ${c}). Suku berikutnya = ${t[4]}+${df[4]} = ${t[5]}.`,'Penalaran Induktif');},
+'Penalaran Kuantitatif':l=>{const m=rnd(2,5),n=rnd(2,5),u=rnd(3,9)*K(l),T=(m+n)*u;
+  return{Tipe:'ISIAN',Topik:'Penalaran Kuantitatif',Soal:`Kelereng Ani dan Budi berbanding ${m} : ${n}. Jika jumlah keduanya ${T} butir, banyak kelereng Ani adalah ...`,Opsi:[],Kunci:String(m*u),Pembahasan:`Ani = ${m}/${m+n} × ${T} = ${m*u}.`};},
+'Aljabar & Fungsi':l=>{const a=rnd(2,6),b=rnd(-5,5),c=rnd(1,6)*K(l),d=rnd(-4,0);
+  return{Tipe:'ISIAN',Topik:'Aljabar & Fungsi',Soal:`Jika \\(f(x)=${a}x${b<0?'-':'+'}${Math.abs(b)}\\), nilai \\(f(${c})+f(${d})\\) adalah ...`,Opsi:[],Kunci:String(a*c+b+a*d+b),Pembahasan:`f(${c})=${a*c+b}, f(${d})=${a*d+b}; jumlah = ${a*c+b+a*d+b}.`};},
+'Geometri':l=>{const w=rnd(3,6)+2*K(l),r=rnd(2,3),p=r*w,L=p*w;
+  return mkPG(`Keliling persegi panjang ${2*(p+w)} cm dan panjangnya ${r} kali lebarnya. Luasnya adalah ... cm²`,L,near(L,w),`\\(2(${r}l+l)=${2*(p+w)}\\) → \\(l=${w}\\), \\(p=${p}\\). Luas = ${L}.`,'Geometri');},
+'Kecukupan Data':l=>{const v=rnd(1,3);
+  if(v==1){const x=rnd(2,9),y=rnd(1,x-1);return{Tipe:'KD',Topik:'Kecukupan Data',Soal:`Berapakah nilai \\(x\\)?<br>(1) \\(x+y=${x+y}\\)<br>(2) \\(x-y=${x-y}\\)`,Opsi:[],Kunci:'C',Pembahasan:'Masing-masing satu persamaan dua variabel (tidak cukup). Bersama: eliminasi → x tunggal.'};}
+  if(v==2){const a=rnd(2,5),x=rnd(2,9);return{Tipe:'KD',Topik:'Kecukupan Data',Soal:`Berapakah nilai \\(x\\)?<br>(1) \\(${a}x=${a*x}\\)<br>(2) \\(y=${rnd(1,9)}\\)`,Opsi:[],Kunci:'A',Pembahasan:'(1) langsung memberi x. (2) tidak memuat x.'};}
+  return{Tipe:'KD',Topik:'Kecukupan Data',Soal:'Bilangan bulat positif \\(n\\). Apakah \\(n\\) genap?<br>(1) \\(n\\) habis dibagi 4<br>(2) \\(n^2\\) ganjil',Opsi:[],Kunci:'D',Pembahasan:'(1) n kelipatan 4 → genap (cukup). (2) n² ganjil → n ganjil → jawabannya "tidak" (juga cukup).'};},
+'Kuantitas P vs Q':l=>{const a=pick([10,20,25,40,50]),N=pick([40,80,100,200]),P=a*N/100;let b,M;
+  if(rnd(0,2)==0){M=100;b=P;}else{b=pick([10,20,25,30,40,60]);M=pick([50,80,100,150,200]);}
+  const Q=b*M/100,k=P>Q?'A':P<Q?'B':'C';
+  return{Tipe:'PQ',Topik:'Kuantitas P vs Q',Soal:`P = ${a}% dari ${N}<br>Q = ${b}% dari ${M}`,Opsi:[],Kunci:k,Pembahasan:`P = ${P}, Q = ${Q}. Jadi ${k=='A'?'P > Q':k=='B'?'P < Q':'P = Q'}.`};},
+'Pemodelan Kontekstual':l=>{const a=pick([5000,8000,10000]),b=pick([2000,3000,4000]),k=rnd(5,12)+K(l),M=a+b*k+rnd(0,b-500);
+  return{Tipe:'ISIAN',Topik:'Pemodelan Kontekstual',Soal:`Tarif ojek Rp${a} ditambah Rp${b} per km. Dengan uang Rp${M}, jarak terjauh (bilangan bulat km) yang dapat ditempuh adalah ...`,Opsi:[],Kunci:String(k),Pembahasan:`\\(${a}+${b}k\\le${M}\\) → \\(k\\le${((M-a)/b).toFixed(2)}\\) → ${k} km.`};},
+'Interpretasi Data/Grafik':l=>{
+  const T='Interpretasi Data/Grafik',v=pick(['a','b','c']);
+  if(v=='a'){const v0=pick([40,80,200]),pc=pick([10,20,25,50]),v1=v0*(1+pc/100),mid=rnd(v0-10,v1+10);
+    return{Tipe:'ISIAN',Topik:T,Soal:'Perhatikan diagram batang penjualan (unit) berikut. Persentase kenaikan penjualan dari Januari ke Maret adalah ... %',Visual:`bar | Penjualan per Bulan | Jan=${v0}; Feb=${mid}; Mar=${v1} | unit`,Opsi:[],Kunci:String(pc),Pembahasan:`(${v1}−${v0})/${v0} × 100% = ${pc}%.`};}
+  if(v=='b'){const b0=rnd(20,50)+10*K(l),d=[rnd(-8,10),rnd(-8,10),rnd(-8,10)],x=[b0,b0+d[0],b0+d[1],b0+d[2]],sm=x.reduce((p,q)=>p+q,0);x[3]+=(4-sm%4)%4;const tot=x.reduce((p,q)=>p+q,0);
+    return{Tipe:'ISIAN',Topik:T,Soal:'Tabel berikut menunjukkan banyak pengunjung perpustakaan selama 4 hari. Rata-rata pengunjung per hari adalah ...',Visual:`tabel | Pengunjung Perpustakaan | Hari,Senin,Selasa,Rabu,Kamis; Pengunjung,${x.join(',')}`,Opsi:[],Kunci:String(tot/4),Pembahasan:`Rata-rata = (${x.join('+')})/4 = ${tot/4}.`};}
+  const bl=['Jan','Feb','Mar','Apr','Mei'],x=bl.map(()=>rnd(20,60)+10*K(l)),mx=Math.max(...x),mn=Math.min(...x);
+  return{Tipe:'ISIAN',Topik:T,Soal:'Diagram garis berikut menunjukkan produksi (ton) selama 5 bulan. Selisih produksi tertinggi dan terendah adalah ... ton',Visual:`garis | Produksi per Bulan | ${bl.map((m,i)=>m+'='+x[i]).join('; ')} | ton`,Opsi:[],Kunci:String(mx-mn),Pembahasan:`Tertinggi ${mx}, terendah ${mn}; selisih = ${mx-mn}.`};},
+'Geometri Terapan':l=>{
+  const T='Geometri Terapan',v=pick(['a','b','c','d']),m=rnd(1,K(l)+1),[a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10]]);
+  if(v=='a')return{Tipe:'ISIAN',Topik:T,Soal:`Perhatikan gambar. Tangga ${c*m} m disandarkan ke dinding; kaki tangga berjarak ${b*m} m dari dinding. Tinggi ujung tangga dari lantai (m) adalah ...`,Visual:`siku | Tangga bersandar | alas=${b*m} m; tinggi=? ; miring=${c*m} m`,Opsi:[],Kunci:String(a*m),Pembahasan:`\\(\\sqrt{${c*m}^2-${b*m}^2}=${a*m}\\).`};
+  if(v=='b')return{Tipe:'ISIAN',Topik:T,Soal:`Lantai ruangan berbentuk persegi panjang berukuran ${b*m} m × ${a*m} m. Panjang diagonal lantai (m) adalah ...`,Visual:`persegipanjang | Lantai ruangan | p=${b*m} m; l=${a*m} m; diagonal=?`,Opsi:[],Kunci:String(c*m),Pembahasan:`\\(\\sqrt{${b*m}^2+${a*m}^2}=${c*m}\\).`};
+  if(v=='c'){const r=pick([7,14]),sd=pick([90,180,270]),L=r*r*22/7*sd/360;
+    return{Tipe:'ISIAN',Topik:T,Soal:`Perhatikan lingkaran berikut (π = 22/7). Luas juring dengan sudut pusat ${sd}° adalah ... cm²`,Visual:`lingkaran | Juring lingkaran | r=${r} cm; sudut=${sd}`,Opsi:[],Kunci:String(L),Pembahasan:`L = ${sd}/360 × 22/7 × ${r}² = ${L}.`};}
+  const ta=rnd(4,9)+K(l),tb=ta+rnd(2,6),th=2*rnd(2,4),Lt=(ta+tb)*th/2;
+  return{Tipe:'ISIAN',Topik:T,Soal:'Perhatikan gambar trapesium berikut. Luas trapesium tersebut adalah ... cm²',Visual:`trapesium | Trapesium | a=${ta} cm; b=${tb} cm; t=${th} cm`,Opsi:[],Kunci:String(Lt),Pembahasan:`\\(\\frac{(${ta}+${tb})\\times${th}}{2}=${Lt}\\).`};}
+};
+let GQ=null,GP=false;
+function genShow(){$('#g-box').hidden=false;$('#g-fb').innerHTML='';renderQ(GQ,$('#g-q'),'g');}
+function genLocal(){const t=$('#m-top').value;if(!t)return toast('Pilih subtes dan topik terlebih dahulu');GQ=GEN[t]($('#g-lv').value);genShow();}
+function genCek(){const a=getAns(GQ,'g');if(!a)return toast('Jawab dulu');const f=gradeLocal(GQ,a);$('#g-fb').innerHTML=fbHtml(f,kunciTxt(GQ),'');}
+function genPemb(){$('#g-fb').innerHTML=`<div class="fb info"><b>Kunci: ${kunciTxt(GQ)}</b><div>${GQ.Pembahasan}</div></div>`;mj($('#g-fb'));}
+
+/* ================= SLIDE ================= */
+let SL=[],si=0,st=0;
+async function slideStart(){
+  const sub=$('#s-sub').value;let top=$('#s-top').value;
+  if(!sub)return toast('Pilih subtes terlebih dahulu');
+  if(!top)return toast('Pilih topik terlebih dahulu');
+  if(top==='*')top='';
+  try{
+    if($('#s-src').value=='bank')SL=await gs('getSoal',sub,top,'',30,'full');
+    else SL=Array.from({length:8},()=>{const t=top||pick(TOPIK[sub]);return GEN[t]($('#s-lv').value);});
+  }catch(e){return err(e);}
+  if(!SL.length)return toast('Tidak ada soal untuk pilihan ini');
+  si=0;st=0;$('#stage').hidden=false;
+  $('#sl-jump').innerHTML=SL.map((_,i)=>`<option value="${i}">Slide ${i+1}</option>`).join('');slideRender();
+}
+function slideRender(){
+  const q=SL[si];$('#sl-jump').value=si;
+  let h=`<div class="sl-meta"><b>${TIPE_NAMA[q.Tipe]||q.Tipe}</b> · ${q.Topik||''} · Slide ${si+1}/${SL.length}</div><div>${q.Soal}</div>${vizAll(q.Visual)}`;
+  { // opsi tampil otomatis bersama soal
+    if(q.Tipe=='TB')h+='<ol>'+q.Opsi.map(o=>`<li>${o} <i>(Benar / Salah)</i></li>`).join('')+'</ol>';
+    else if(q.Tipe=='ISIAN')h+='<p><i>Jawaban berupa isian singkat.</i></p>';
+    else if(!opsList(q).length)h+='<p><i>(Opsi belum terbaca – periksa kolom Opsi / Opsi A–E di sheet Bank_Soal)</i></p>';
+    else h+=opsList(q).map((o,i)=>`<div style="margin:6px 0"><b>${'ABCDE'[i]}.</b> ${o}</div>`).join('');
+  }
+  if(st>=1)h+=`<div class="sl-ans">✔ Jawaban: <b>${kunciTxt(q)}</b></div>`;
+  if(st>=2)h+=`<div class="fb info" style="font-size:.9em"><b>Pembahasan:</b> ${q.Pembahasan||''}</div>`;
+  $('#sl-body').innerHTML=h;mj($('#sl-body'));
+  $('#sl-rev').textContent=['Tampilkan Jawaban ▸','Tampilkan Pembahasan ▸','Slide Berikutnya ▸'][st];
+}
+function slideReveal(){if(st<2){st++;slideRender();}else slideGo(1);}
+function slideGo(d){const n=si+d;if(n<0||n>=SL.length)return;si=n;st=0;slideRender();}
+function slideFS(){const s=$('#stage');document.fullscreenElement?document.exitFullscreen():s.requestFullscreen();}
+document.addEventListener('keydown',e=>{if($('#v-slide').hidden||$('#stage').hidden||/INPUT|SELECT/.test(e.target.tagName))return;
+  if(e.key=='ArrowRight'||e.key==' '){e.preventDefault();slideReveal();}if(e.key=='ArrowLeft')slideGo(-1);});
+
+/* ================= LATIHAN ================= */
+let LT=[],LR={};
+async function latStart(){
+  if(!$('#l-kelas').value||!$('#l-nama').value)return toast('Pilih kelas dan nama terlebih dahulu');
+  const lsub=$('#l-sub').value;let ltop=$('#l-top').value;
+  if(!lsub)return toast('Pilih subtes terlebih dahulu');if(!ltop)return toast('Pilih topik terlebih dahulu');if(ltop==='*')ltop='';
+  try{LT=await gs('getSoal',lsub,ltop,$('#l-tipe').value,+$('#l-n').value||10,'latihan');}catch(e){return err(e);}
+  LR={};$('#l-sum').hidden=true;
+  if(!LT.length){$('#l-list').innerHTML='';return toast('Tidak ada soal untuk pilihan ini');}
+  $('#l-list').innerHTML=LT.map((q,i)=>`<div class="card"><small>${i+1}/${LT.length} · ${q.Topik} · ${TIPE_NAMA[q.Tipe]||q.Tipe} · ${q.Level}</small><div id="lh${i}"></div><div class="row"><button class="btn" onclick="latCek(${i})">Periksa</button></div><div id="lf${i}"></div></div>`).join('')+'<div class="row"><button class="btn" onclick="latFinish()">Selesai & Simpan Hasil</button></div>';
+  LT.forEach((q,i)=>renderQ(q,$('#lh'+i),'l'+i));
+}
+async function latCek(i,silent){
+  const q=LT[i],a=getAns(q,'l'+i);if(!a&&!silent)return toast('Jawab dulu');
+  try{const r=await gs('cekJawaban',q.ID,a);LR[i]={frac:r.frac,topik:q.Topik};$('#lf'+i).innerHTML=fbHtml(r.frac,r.kunci,r.pembahasan);mj($('#lf'+i));}catch(e){err(e);}
+}
+async function latFinish(){
+  await Promise.all(LT.map((q,i)=>LR[i]?0:latCek(i,true)));
+  const per={};let benar=0;
+  LT.forEach((q,i)=>{const r=LR[i]||{frac:0};per[q.Topik]=per[q.Topik]||{b:0,t:0};per[q.Topik].t++;if(r.frac==1){per[q.Topik].b++;benar++;}});
+  const skor=Math.round(benar/LT.length*100);
+  $('#l-sum').hidden=false;
+  $('#l-sum').innerHTML=`<h3>Rekap Latihan</h3><div class="stat"><div><b>${benar}/${LT.length}</b>Benar</div><div><b>${skor}</b>Skor</div></div><table class="tb" style="margin-top:12px"><tr><th>Topik</th><th>Benar</th><th>Total</th></tr>${Object.entries(per).map(([k,v])=>`<tr><td>${k}</td><td>${v.b}</td><td>${v.t}</td></tr>`).join('')}</table>`;
+  try{await gs('simpanLatihan',{nama:$('#l-nama').value||'-',kelas:$('#l-kelas').value||'-',sub:$('#l-sub').value,topik:($('#l-top').value==='*'?'Semua':$('#l-top').value),benar:benar,total:LT.length,skor:skor,perTopik:per});toast('Hasil tersimpan ke Spreadsheet');}catch(e){err(e);}
+  $('#l-sum').scrollIntoView({behavior:'smooth'});
+}
+
+/* ================= TRYOUT ================= */
+const ORD=['PU','PK','PM'];let TO,tsub=0,tq=0,tans={},tmr,trem=0,tstart=0;
+async function toStart(){
+  if(!$('#t-kelas').value||!$('#t-nama').value)return toast('Pilih kelas dan nama terlebih dahulu');
+  const tsb=$('#t-sub').value,ttp=$('#t-top').value;
+  if(!tsb)return toast('Pilih subtes terlebih dahulu');if(!ttp)return toast('Pilih topik terlebih dahulu');
+  try{TO=await gs('getTryoutPaket',tsb==='*'?'':tsb,ttp==='*'?'':ttp);}catch(e){return err(e);}
+  if(ORD.every(x=>!TO.paket[x].length))return toast('Tidak ada soal untuk pilihan ini');
+  tsub=0;tans={};tstart=Date.now();$('#t-setup').hidden=true;$('#t-run').hidden=false;$('#t-result').hidden=true;toSub();
+}
+function toSub(){
+  while(tsub<3&&!TO.paket[ORD[tsub]].length)tsub++;
+  if(tsub>=3)return toSubmit();
+  tq=0;trem=TO.dur[ORD[tsub]]*60;clearInterval(tmr);
+  tmr=setInterval(()=>{trem--;tick();if(trem<=0)toFinishSub(true);},1000);toRender();
+}
+function tick(){$('#t-timer').textContent=String(Math.floor(trem/60)).padStart(2,'0')+':'+String(trem%60).padStart(2,'0');}
+function toSave(){const q=TO.paket[ORD[tsub]][tq];if(!q)return;const a=getAns(q,'t');if(a)tans[q.ID]=a;else delete tans[q.ID];}
+function toRender(){
+  const s=ORD[tsub],qs=TO.paket[s],q=qs[tq];
+  $('#t-title').textContent=`${s} – ${SUBNAMA[s]} · Soal ${tq+1}/${qs.length}`;
+  $('#t-nav').innerHTML=qs.map((x,i)=>`<button class="${i==tq?'cur ':''}${tans[x.ID]?'done':''}" onclick="toGo(${i})">${i+1}</button>`).join('');
+  renderQ(q,$('#t-q'),'t');setAns(q,'t',tans[q.ID]);
+  $('#t-prev').disabled=tq==0;$('#t-next').textContent=tq==qs.length-1?'Selesai subtes ▸':'Berikut ▸';tick();
+}
+function toGo(i){const n=TO.paket[ORD[tsub]].length;if(i<0||i>=n)return;toSave();tq=i;toRender();}
+function toNext(){if(tq==TO.paket[ORD[tsub]].length-1)toFinishSub(false);else toGo(tq+1);}
+function toFinishSub(auto){
+  if(!auto&&!confirm('Akhiri subtes ini? Anda tidak dapat kembali ke subtes ini.'))return;
+  toSave();clearInterval(tmr);if(auto)toast('Waktu habis – lanjut ke subtes berikutnya');tsub++;toSub();
+}
+async function toSubmit(){
+  clearInterval(tmr);$('#t-run').hidden=true;
+  const ids=[].concat(...ORD.map(s=>TO.paket[s].map(q=>q.ID)));
+  $('#t-result').hidden=false;$('#t-result').innerHTML='<div class="card">Menghitung skor IRT…</div>';
+  try{
+    const r=await gs('submitTryout',{nama:$('#t-nama').value,kelas:$('#t-kelas').value,durasi:Math.round((Date.now()-tstart)/1000),jawaban:tans,ids:ids});
+    toResult(r);
+  }catch(e){err(e);$('#t-result').innerHTML='<div class="card">Gagal menyimpan. Coba lagi.</div>';}
+}
+function toResult(r){
+  const rows=ORD.map(s=>{const x=r.res[s];return `<tr><td>${s} – ${SUBNAMA[s]}</td><td>${x.benar}/${x.total}</td><td>${x.theta}</td><td>±${x.se}</td><td><b>${x.skor??'-'}</b></td></tr>`;}).join('');
+  const det=r.detail.map(d=>`<div class="card"><small>${d.ID} · ${d.Topik} · b=${d.b}, a=${d.a}</small><div>${d.Soal}</div>${vizAll(d.Visual)}<div class="fb ${d.Frac==1?'ok':d.Frac>0?'part':'no'}">Jawaban Anda: <b>${d.Jawaban||'(kosong)'}</b> · Kunci: <b>${d.Kunci}</b><div>${d.Pembahasan||''}</div></div></div>`).join('');
+  $('#t-result').innerHTML=`<div class="card"><h2>Hasil Tryout</h2><div class="stat"><div><b>${r.rata??'-'}</b>Skor Rata-rata</div></div><div class="scroll"><table class="tb" style="margin-top:12px"><tr><th>Subtes</th><th>Benar</th><th>θ (theta)</th><th>SE</th><th>Skor (200–1000)</th></tr>${rows}</table></div><p><small>θ diestimasi dengan model 2PL (EAP, prior N(0,1)); skor = 600 + 130·θ. Parameter butir b dikalibrasi dari data peserta bila ≥30 respons, selain itu dari tingkat kesulitan soal.</small></p><button class="btn" onclick="$('#t-setup').hidden=false;$('#t-result').hidden=true">Tryout Baru</button></div><h3>Analisis per Soal</h3>${det}`;
+  mj($('#t-result'));
+}
+
+/* ================= ABSENSI ================= */
+let SIS=[];
+async function abInit(){
+  $('#a-tgl').value=new Date().toISOString().slice(0,10);
+  $('#a-materi').innerHTML='<option value="">— pilih subtes / materi —</option>'+Object.keys(TOPIK).map(k=>`<optgroup label="${k} – ${SUBNAMA[k]}">${TOPIK[k].map(t=>`<option>${k} - ${t}</option>`).join('')}</optgroup>`).join('')+'<option value="__lain">Lainnya (tulis sendiri)…</option>';
+  $('#a-materi').onchange=()=>{const l=$('#a-materi').value==='__lain';$('#a-materi2').hidden=!l;if(l)$('#a-materi2').focus();};
+  initDropdown();
+}
+const SISC={};
+async function fillNama(kSel,nSel){
+  const k=$(kSel).value,N=$(nSel),ph='<option value="">— pilih nama —</option>';
+  if(!k){N.innerHTML=ph;return;}
+  try{SISC[k]=SISC[k]||await gs('getSiswa',k);}catch(e){return err(e);}
+  N.innerHTML=ph+SISC[k].map(x=>`<option>${x.nama}</option>`).join('');
+}
+async function initDropdown(){
+  try{
+    const k=await gs('getKelasList'),o='<option value="">— pilih kelas —</option>'+k.map(x=>`<option>${x}</option>`).join('');
+    ['#l-kelas','#t-kelas','#a-kelas'].forEach(i=>{const cur=$(i).value;$(i).innerHTML=o;$(i).value=cur;});
+    if(!k.length)toast('Sheet Data_Siswa masih kosong');
+  }catch(e){err(e);}
+  [['#l-kelas','#l-nama'],['#t-kelas','#t-nama']].forEach(([a,b])=>{$(a).onchange=()=>fillNama(a,b);fillNama(a,b);});
+  try{
+    const g=await gs('getGuruList');
+    if(g.length)$('#a-guru').innerHTML='<option value="">— pilih guru —</option>'+g.map(x=>`<option>${x}</option>`).join('');
+    else $('#a-guru').outerHTML='<input id="a-guru" placeholder="Nama guru (sheet Data_Guru kosong)">';
+  }catch(e){$('#a-guru').outerHTML='<input id="a-guru" placeholder="Nama guru">';}
+}
+async function abLoad(){
+  const k=$('#a-kelas').value;$('#a-box').hidden=!k;if(!k)return;
+  try{SIS=await gs('getSiswa',k);}catch(e){return err(e);}
+  $('#a-tbl').innerHTML='<tr><th>No</th><th>Nama</th><th>Status</th><th>Catatan</th></tr>'+SIS.map((s,i)=>`<tr><td>${i+1}</td><td>${s.nama}<br><small>${s.nis}</small></td><td>${['Hadir','Izin','Sakit','Alfa'].map(x=>`<label style="margin-right:8px"><input type="radio" name="st${i}" value="${x}" ${x=='Hadir'?'checked':''}> ${x}</label>`).join('')}</td><td><input id="ct${i}" placeholder="opsional"></td></tr>`).join('');
+  $('#a-rekap').innerHTML='';
+}
+function abAll(){SIS.forEach((_,i)=>document.querySelector(`input[name="st${i}"][value="Hadir"]`).checked=true);}
+async function abSave(){
+  const p={tanggal:$('#a-tgl').value,kelas:$('#a-kelas').value,materi:($('#a-materi').value==='__lain'?$('#a-materi2').value:$('#a-materi').value).trim(),guru:$('#a-guru').value.trim()};
+  if(!p.tanggal||!p.kelas||!p.materi||!p.guru)return toast('Lengkapi tanggal, kelas, materi, dan guru');
+  p.rows=SIS.map((s,i)=>({nis:s.nis,nama:s.nama,status:document.querySelector(`input[name="st${i}"]:checked`).value,catatan:$('#ct'+i).value}));
+  try{const r=await gs('simpanAbsensi',p);
+    $('#a-rekap').innerHTML=`<div class="stat" style="margin-top:12px">${Object.entries(r).map(([k,v])=>`<div><b>${v}</b>${k}</div>`).join('')}</div>`;toast('Absensi tersimpan');}catch(e){err(e);}
+}
+
+/* ================= Zoom gambar soal ================= */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.classList&&t.classList.contains('qimg')){const d=document.createElement('div');d.id='lb';d.innerHTML='<img src="'+t.src+'">';d.onclick=()=>d.remove();(document.fullscreenElement||document.body).appendChild(d);}
+});
+/* ================= Init ================= */
+ddSubTop('#m-sub','#m-top',false,loadMateri);ddSubTop('#s-sub','#s-top',true);ddSubTop('#l-sub','#l-top',true);tryoutDropdown();
+abInit();
+</script>
+</body>
+</html>
