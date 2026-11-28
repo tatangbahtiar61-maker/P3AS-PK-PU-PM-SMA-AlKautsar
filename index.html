@@ -4,7 +4,7 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P3AS-PK-PU-PM-SMA-AlKautsar</title>
+<title>UTBK-SNBT Belajar</title>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','style','textarea','input']}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 <style>
@@ -233,7 +233,7 @@ footer b{color:var(--ye2)}
 <section id="v-absensi" class="view" hidden>
   <div class="card">
     <div class="grid">
-      <label>Tanggal<input type="date" id="a-tgl"></label>
+      <label>Tanggal (otomatis)<input type="text" id="a-tgl" readonly style="background:var(--hl);font-weight:600"></label>
       <label>Kelas / Rombel<select id="a-kelas" onchange="abLoad()"></select></label>
       <label>Subtes / Materi KBM<select id="a-materi"></select><input id="a-materi2" type="text" placeholder="Tulis materi sendiri" hidden></label>
       <label>Guru / Pengajar<select id="a-guru"><option value="">— pilih guru —</option></select></label>
@@ -614,8 +614,11 @@ function toResult(r){
 
 /* ================= ABSENSI ================= */
 let SIS=[];
+// Tanggal absensi otomatis = hari ini (waktu perangkat, bukan UTC), tidak bisa diubah manual
+const tglHariIni=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
+function tglTampil(){$('#a-tgl').value=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
 async function abInit(){
-  $('#a-tgl').value=new Date().toISOString().slice(0,10);
+  tglTampil();
   $('#a-materi').innerHTML='<option value="">— pilih subtes / materi —</option>'+Object.keys(TOPIK).map(k=>`<optgroup label="${k} – ${SUBNAMA[k]}">${TOPIK[k].map(t=>`<option>${k} - ${t}</option>`).join('')}</optgroup>`).join('')+'<option value="__lain">Lainnya (tulis sendiri)…</option>';
   $('#a-materi').onchange=()=>{const l=$('#a-materi').value==='__lain';$('#a-materi2').hidden=!l;if(l)$('#a-materi2').focus();};
   initDropdown();
@@ -648,7 +651,7 @@ async function abLoad(){
 }
 function abAll(){SIS.forEach((_,i)=>document.querySelector(`input[name="st${i}"][value="Hadir"]`).checked=true);}
 async function abSave(){
-  const p={tanggal:$('#a-tgl').value,kelas:$('#a-kelas').value,materi:($('#a-materi').value==='__lain'?$('#a-materi2').value:$('#a-materi').value).trim(),guru:$('#a-guru').value.trim()};
+  const p={tanggal:tglHariIni(),kelas:$('#a-kelas').value,materi:($('#a-materi').value==='__lain'?$('#a-materi2').value:$('#a-materi').value).trim(),guru:$('#a-guru').value.trim()};
   if(!p.tanggal||!p.kelas||!p.materi||!p.guru)return toast('Lengkapi tanggal, kelas, materi, dan guru');
   p.rows=SIS.map((s,i)=>({nis:s.nis,nama:s.nama,status:document.querySelector(`input[name="st${i}"]:checked`).value,catatan:$('#ct'+i).value}));
   try{const r=await gs('simpanAbsensi',p);
