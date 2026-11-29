@@ -3,7 +3,11 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3f4f1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <title>UTBK-SNBT Belajar</title>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','style','textarea','input']}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -31,6 +35,7 @@ header{position:sticky;top:0;z-index:30;color:#fff;background:linear-gradient(12
 .tagline{display:block;color:var(--ye2);font-size:.8rem;font-weight:600;letter-spacing:.3px}
 nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 nav button{background:#ffffff14;border:1px solid #ffffff22;color:#fff;padding:8px 15px;border-radius:999px;font:inherit;font-size:.95rem;cursor:pointer;transition:.2s}
+nav button i{font-style:normal;margin-right:6px}
 nav button:hover{background:#ffffff2e;transform:translateY(-1px)}
 nav button.on{background:var(--ye);color:var(--moss);border-color:var(--ye);font-weight:700;box-shadow:0 2px 10px #f4c43066}
 /* ---------- Layout ---------- */
@@ -112,6 +117,103 @@ figure.vz figcaption{font-weight:700;color:var(--pr2);margin-bottom:6px;font-siz
 .vz-lg{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.85rem;margin-top:4px}
 .vz-lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 #sl-body figure.vz{max-width:560px}#sl-body .vz-svg{max-height:38vh}#stage:fullscreen #sl-body .vz-svg{max-height:46vh}
+/* ---------- Perapihan tampilan: form, toolbar, judul halaman, status absensi ---------- */
+html{background:var(--bg)}
+.wm span{opacity:.045}
+select,input[type=text],input[type=date],input:not([type]),input[type=number]{min-height:44px;padding:10px 12px;font-size:.97rem;width:100%}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:36px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23556b2f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 13px center}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px 14px;align-items:end;background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ye);border-radius:14px;padding:14px 18px;margin:12px 0;box-shadow:0 4px 14px #3f4f1c14}
+.card .bar{background:none;border:0;box-shadow:none;padding:0;margin:12px 0 4px}
+.bar .btn{width:100%;min-height:44px}
+.bar [hidden]{display:none}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:.8rem;font-weight:700;color:var(--mu);letter-spacing:.2px;min-width:0}
+.sl-ctl select,.sl-ctl button{width:auto;min-height:0}
+.sl-ctl select{padding:8px 30px 8px 12px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/></svg>")}
+.pg-title{margin:4px 2px 10px}.pg-title h2{margin:0;font-size:1.4rem}.pg-title p{margin:2px 0 0;color:var(--mu);font-size:.92rem}
+h2{margin:.2em 0 .5em}
+.row .btn{min-height:42px}
+/* status absensi: tombol pilihan horizontal */
+table.tb td.st{white-space:nowrap}
+.chip{position:relative;display:inline-flex;margin:2px 6px 2px 0;cursor:pointer}
+table.tb td.st .chip input{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none}
+.chip span{padding:6px 14px;border-radius:999px;border:1.5px solid var(--bd);font-size:.88rem;font-weight:600;color:var(--mu);background:var(--card);transition:.15s}
+.chip:hover span{border-color:var(--moss3)}
+.chip.h input:checked+span{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.chip.i input:checked+span{background:var(--ye);border-color:var(--ye);color:var(--moss)}
+.chip.s input:checked+span{background:#3f8f8f;border-color:#3f8f8f;color:#fff}
+.chip.a input:checked+span{background:#b3261e;border-color:#b3261e;color:#fff}
+.chip input:focus-visible+span{outline:3px solid #f4c43088}
+#a-tbl td{vertical-align:middle}#a-tbl td small{color:var(--mu)}
+#a-tbl input{min-height:38px}
+@media(max-width:700px){.bar{grid-template-columns:1fr 1fr}.bar .btn,.bar .fld:only-child{grid-column:1/-1}.pg-title h2{font-size:1.2rem}}
+@media(max-width:440px){.bar{grid-template-columns:1fr}}
+/* ---------- Tampilan HP: menu satu baris & absensi bentuk kartu ---------- */
+@media(max-width:700px){
+  nav{flex-wrap:nowrap;gap:3px;overflow-x:auto;scrollbar-width:none}
+  nav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.25;white-space:nowrap;padding:6px 2px;font-size:.68rem;border-radius:10px}
+  nav button i{font-size:1.1rem;margin:0}
+  .hd{padding:8px 10px}
+  #a-tbl,#a-tbl tbody{display:block}
+  #a-tbl tr:first-child{display:none}
+  #a-tbl tr{display:grid;grid-template-columns:30px 1fr;gap:4px 8px;padding:10px 12px;margin:10px 0;border:1px solid var(--bd);border-left:4px solid var(--ye);border-radius:12px;background:var(--card)}
+  #a-tbl td,#a-tbl tr:nth-child(even) td{display:block;border:0;padding:2px 0;background:none}
+  #a-tbl td:nth-child(3),#a-tbl td:nth-child(4){grid-column:1/-1}
+  #a-tbl td:first-child{font-weight:700;color:var(--moss3)}
+  .chip span{padding:6px 12px}
+}
+/* ================= Desain: identitas, tipografi, hero, navigasi adaptif ================= */
+:root{--font:'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  --star:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><g fill='none' stroke='%23f4c430' stroke-width='1'><rect x='14' y='14' width='28' height='28'/><rect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/><circle cx='28' cy='28' r='3'/></g><path d='M0 0l5 5M56 0l-5 5M0 56l5-5M56 56l-5-5' stroke='%23f4c430' stroke-width='1'/></svg>")}
+body,button,select,input{font-family:var(--font)}
+body{font-size:16px;line-height:1.65;letter-spacing:-.003em}
+h2,h3{font-weight:800;letter-spacing:-.015em}
+.card p,#m-teori p{max-width:72ch}
+main{max-width:1120px}
+header{position:sticky;overflow:hidden}
+header::before{content:'';position:absolute;inset:0;background:var(--star);opacity:.14;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#0000 15%,#000);mask-image:linear-gradient(90deg,#0000 15%,#000)}
+.hd{position:relative;max-width:1120px}
+.brand h1{font-weight:800;letter-spacing:-.02em}
+.view:not([hidden]){animation:vin .2s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}*{transition:none!important}}
+:focus-visible{outline:3px solid #f4c43099;outline-offset:2px}
+/* Hero Materi: tiga pintu subtes */
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:28px 30px 26px;margin:6px 0 16px;background:linear-gradient(135deg,#3b4a1a,#58722e)}
+.hero::before{content:'';position:absolute;inset:0;background:var(--star);background-size:84px;opacity:.16;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,#0000 35%,#000);mask-image:linear-gradient(100deg,#0000 35%,#000)}
+.hero>*{position:relative}
+.hero h2{color:#fff;margin:0;font-size:clamp(1.45rem,3.2vw,2.05rem);line-height:1.2;max-width:24ch}
+.hero p{margin:10px 0 0;max-width:56ch;color:#eef2d4;font-size:1rem}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.door{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;cursor:pointer;color:#fff;background:#ffffff14;border:1.5px solid #ffffff30;border-radius:14px;padding:12px 16px;transition:background .15s,border-color .15s}
+.door b{grid-row:1/3;font-size:1.9rem;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--ye)}
+.door span{font-weight:700;font-size:.98rem;line-height:1.25}
+.door small{color:#d8e2b4;font-size:.82rem}
+.door:hover{background:#ffffff26;border-color:#ffffff66}
+.door.on{background:var(--ye);border-color:var(--ye);color:var(--moss)}
+.door.on b,.door.on small{color:var(--moss)}
+/* Perbedaan hierarki kartu: panel pilihan vs. kartu soal */
+.card{border-radius:16px;box-shadow:none}
+.bar{border-radius:16px}
+/* ----- Tablet ----- */
+@media(max-width:1000px){.doors{gap:10px}.door{padding:10px 12px}.door b{font-size:1.6rem}}
+/* ----- HP: menu pindah ke bar bawah seperti aplikasi ----- */
+@media(max-width:900px){
+  body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  .hd{padding:9px 14px}
+  .brand h1 small{display:none}
+  nav{position:fixed;left:0;right:0;bottom:0;margin:0;width:auto;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;overflow:visible;background:#34431a;border-top:3px solid var(--ye);padding:5px 6px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -8px 22px #0005}
+  nav button{display:flex;flex-direction:column;align-items:center;gap:1px;flex:none;min-width:0;padding:6px 0;border:0;border-radius:12px;background:none;font-size:.7rem;font-weight:600;line-height:1.2;color:#dfe8bf}
+  nav button i{font-size:1.25rem;margin:0}
+  nav button:hover{background:#ffffff14;transform:none}
+  nav button.on{background:var(--ye);color:var(--moss);box-shadow:none}
+  #toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px){
+  .hero{padding:20px 18px;border-radius:18px}
+  .doors{grid-template-columns:1fr;margin-top:16px}
+  .door b{font-size:1.5rem;min-width:2.1ch}
+}
+@media(max-width:400px){nav button{font-size:.64rem}}
 /* ---------- Footer ---------- */
 footer{position:relative;z-index:1;margin-top:auto;background:linear-gradient(120deg,var(--moss),#2f3d14);color:#e8efcf;border-top:4px solid var(--ye);text-align:center;padding:18px 16px 20px}
 footer .ft-wm{font:800 .95rem Georgia,serif;letter-spacing:.35em;color:var(--ye);margin-bottom:6px}
@@ -138,11 +240,11 @@ footer b{color:var(--ye2)}
       </div>
     </div>
     <nav>
-      <button data-v="materi" class="on">📘 Materi</button>
-      <button data-v="slide">🖥️ Slide</button>
-      <button data-v="latihan">✏️ Latihan</button>
-      <button data-v="tryout">⏱️ Tryout</button>
-      <button data-v="absensi">🗓️ Absensi</button>
+      <button data-v="materi" class="on"><i>📘</i><span>Materi</span></button>
+      <button data-v="slide"><i>🖥️</i><span>Slide</span></button>
+      <button data-v="latihan"><i>✏️</i><span>Latihan</span></button>
+      <button data-v="tryout"><i>⏱️</i><span>Tryout</span></button>
+      <button data-v="absensi"><i>🗓️</i><span>Absensi</span></button>
     </nav>
   </div>
 </header>
@@ -150,8 +252,16 @@ footer b{color:var(--ye2)}
 
 <!-- ========== MATERI ========== -->
 <section id="v-materi" class="view">
+  <div class="hero">
+    <div class="hero-tx">
+      <h2>Latihan penalaran yang terarah untuk UTBK-SNBT</h2>
+      <p>Mulai dari materi, uji lewat latihan, lalu ukur kesiapan dengan tryout berskor IRT.</p>
+    </div>
+    <div class="doors" id="doors"></div>
+  </div>
   <div class="bar">
-    <select id="m-sub"></select><select id="m-top"></select>
+    <label class="fld">Subtes<select id="m-sub"></select></label>
+    <label class="fld">Topik<select id="m-top"></select></label>
   </div>
   <div class="tabs">
     <button class="tab on" data-t="m-teori">Teori & Konsep</button>
@@ -162,7 +272,7 @@ footer b{color:var(--ye2)}
   <div id="m-contoh" class="pane" hidden></div>
   <div id="m-gen" class="pane" hidden>
     <div class="bar">
-      <select id="g-lv"><option>mudah</option><option selected>sedang</option><option>sulit</option></select>
+      <label class="fld">Tingkat kesulitan<select id="g-lv"><option>mudah</option><option selected>sedang</option><option>sulit</option></select></label>
       <button class="btn" onclick="genLocal()">🎲 Generate Soal</button>
     </div>
     <div id="g-box" class="card" hidden>
@@ -175,10 +285,12 @@ footer b{color:var(--ye2)}
 
 <!-- ========== SLIDE ========== -->
 <section id="v-slide" class="view" hidden>
+  <div class="pg-title"><h2>🖥️ Slide Presentasi Soal</h2><p>Satu soal per slide untuk pembelajaran di kelas. Jawaban dan pembahasan ditampilkan bertahap.</p></div>
   <div class="bar">
-    <select id="s-sub"></select><select id="s-top"></select>
-    <select id="s-src"><option value="bank">Bank soal (Spreadsheet)</option><option value="gen">Hasil generate (8 slide)</option></select>
-    <select id="s-lv"><option>mudah</option><option selected>sedang</option><option>sulit</option></select>
+    <label class="fld">Subtes<select id="s-sub"></select></label>
+    <label class="fld">Topik<select id="s-top"></select></label>
+    <label class="fld">Sumber soal<select id="s-src"><option value="bank">Bank soal (Spreadsheet)</option><option value="gen">Hasil generate (8 slide)</option></select></label>
+    <label class="fld" id="s-lv-wrap" hidden>Tingkat kesulitan<select id="s-lv"><option>mudah</option><option selected>sedang</option><option>sulit</option></select></label>
     <button class="btn" onclick="slideStart()">▶ Mulai</button>
   </div>
   <div id="stage" hidden>
@@ -201,11 +313,14 @@ footer b{color:var(--ye2)}
 
 <!-- ========== LATIHAN ========== -->
 <section id="v-latihan" class="view" hidden>
+  <div class="pg-title"><h2>✏️ Latihan Soal</h2><p>Jawab soal dan dapatkan umpan balik beserta pembahasan secara langsung.</p></div>
   <div class="bar">
-    <select id="l-kelas"></select><select id="l-nama"></select>
-    <select id="l-sub"></select><select id="l-top"></select>
-    <select id="l-tipe"><option value="">Semua tipe</option><option value="PG">Pilihan Ganda</option><option value="TB">Tabel Benar-Salah</option><option value="PQ">P vs Q</option><option value="KD">Kecukupan Data</option><option value="ISIAN">Isian Singkat</option></select>
-    <input id="l-n" type="number" value="10" min="1" max="50" style="width:70px" title="Jumlah soal">
+    <label class="fld">Kelas<select id="l-kelas"></select></label>
+    <label class="fld">Nama<select id="l-nama"></select></label>
+    <label class="fld">Subtes<select id="l-sub"></select></label>
+    <label class="fld">Topik<select id="l-top"></select></label>
+    <label class="fld">Tipe soal<select id="l-tipe"><option value="">Semua tipe</option><option value="PG">Pilihan Ganda</option><option value="TB">Tabel Benar-Salah</option><option value="PQ">P vs Q</option><option value="KD">Kecukupan Data</option><option value="ISIAN">Isian Singkat</option></select></label>
+    <label class="fld">Jumlah soal<input id="l-n" type="number" value="10" min="1" max="50"></label>
     <button class="btn" onclick="latStart()">Mulai Latihan</button>
   </div>
   <div id="l-list"></div>
@@ -217,8 +332,13 @@ footer b{color:var(--ye2)}
   <div id="t-setup" class="card">
     <h2>Simulasi Tryout UTBK-SNBT</h2>
     <p>Pilih <b>Semua subtes</b> untuk paket lengkap <b>PU → PK → PM</b>, atau pilih subtes/topik tertentu. Ada timer per subtes, otomatis lanjut saat waktu habis. Skor dihitung dengan IRT 2PL (estimasi θ metode EAP), skala 200–1000.</p>
-    <div class="bar"><select id="t-kelas"></select><select id="t-nama"></select></div>
-    <div class="bar"><select id="t-sub"></select><select id="t-top"></select><button class="btn" onclick="toStart()">Mulai Tryout</button></div>
+    <div class="bar">
+      <label class="fld">Kelas<select id="t-kelas"></select></label>
+      <label class="fld">Nama<select id="t-nama"></select></label>
+      <label class="fld">Subtes<select id="t-sub"></select></label>
+      <label class="fld">Topik<select id="t-top"></select></label>
+      <button class="btn" onclick="toStart()">▶ Mulai Tryout</button>
+    </div>
   </div>
   <div id="t-run" hidden>
     <div class="card tbar"><b id="t-title"></b><span class="timer" id="t-timer">00:00</span></div>
@@ -231,6 +351,7 @@ footer b{color:var(--ye2)}
 
 <!-- ========== ABSENSI ========== -->
 <section id="v-absensi" class="view" hidden>
+  <div class="pg-title"><h2>🗓️ Absensi Kelas</h2><p>Catat kehadiran siswa; data tersimpan otomatis ke Google Spreadsheet.</p></div>
   <div class="card">
     <div class="grid">
       <label>Tanggal (otomatis)<input type="text" id="a-tgl" readonly style="background:var(--hl);font-weight:600"></label>
@@ -285,6 +406,10 @@ const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 /* ================= Navigasi & selector ================= */
 function show(v){$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
 $$('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function buildDoors(){ // tiga "pintu" subtes di hero Materi
+  $('#doors').innerHTML=Object.keys(SUBNAMA).map(k=>`<button class="door" data-s="${k}"><b>${k}</b><span>${SUBNAMA[k]}</span><small>${TOPIK[k].length} topik</small></button>`).join('');
+  $$('.door').forEach(d=>d.onclick=()=>{const S=$('#m-sub');S.value=d.dataset.s;S.dispatchEvent(new Event('change'));$('#m-top').focus();});
+}
 function ddSubTop(subId,topId,semua,cb){ // pilihan awal kosong: "Pilih Subtes" / "Pilih Topik"
   const S=$(subId),T=$(topId);
   S.innerHTML='<option value="">— Pilih Subtes —</option>'+Object.keys(SUBNAMA).map(k=>`<option value="${k}">${k} – ${SUBNAMA[k]}</option>`).join('');
@@ -448,6 +573,7 @@ const MATERI={
 'Geometri Terapan':{t:`<h3>Geometri Terapan</h3><div class="formula">Pythagoras, kesebangunan, luas/volume bangun komposit, skala peta.</div><p><b>Strategi:</b> pisahkan bangun komposit menjadi bangun dasar; pakai tripel Pythagoras (3-4-5, 5-12-13, 8-15-17).</p>`,c:[['Tangga 5 m disandarkan ke dinding, kaki tangga 3 m dari dinding. Berapa tinggi ujung tangga?','\\(\\sqrt{5^2-3^2}=4\\) m.','siku | Tangga bersandar | alas=3 m; tinggi=? ; miring=5 m'],['Lantai ruangan 8 m × 6 m. Berapa panjang diagonal lantai?','\\(\\sqrt{8^2+6^2}=\\sqrt{100}=10\\) m.','persegipanjang | Lantai ruangan | p=8 m; l=6 m; diagonal=?'],['Berapa luas trapesium pada gambar?','\\(\\frac{(6+10)\\times4}{2}=32\\) cm².','trapesium | Trapesium | a=6 cm; b=10 cm; t=4 cm']]}
 };
 function loadMateri(){
+  $$('.door').forEach(d=>d.classList.toggle('on',d.dataset.s===$('#m-sub').value));
   const m=MATERI[$('#m-top').value];
   if(!m){$('#m-teori').innerHTML='<p style="color:var(--mu)">Pilih subtes dan topik terlebih dahulu untuk menampilkan materi.</p>';$('#m-contoh').innerHTML='';$('#g-box').hidden=true;return;}
   $('#m-teori').innerHTML=m.t;
@@ -646,7 +772,7 @@ async function initDropdown(){
 async function abLoad(){
   const k=$('#a-kelas').value;$('#a-box').hidden=!k;if(!k)return;
   try{SIS=await gs('getSiswa',k);}catch(e){return err(e);}
-  $('#a-tbl').innerHTML='<tr><th>No</th><th>Nama</th><th>Status</th><th>Catatan</th></tr>'+SIS.map((s,i)=>`<tr><td>${i+1}</td><td>${s.nama}<br><small>${s.nis}</small></td><td>${['Hadir','Izin','Sakit','Alfa'].map(x=>`<label style="margin-right:8px"><input type="radio" name="st${i}" value="${x}" ${x=='Hadir'?'checked':''}> ${x}</label>`).join('')}</td><td><input id="ct${i}" placeholder="opsional"></td></tr>`).join('');
+  $('#a-tbl').innerHTML='<tr><th>No</th><th>Nama</th><th>Status</th><th>Catatan</th></tr>'+SIS.map((s,i)=>`<tr><td>${i+1}</td><td>${s.nama}<br><small>${s.nis}</small></td><td class="st">${['Hadir','Izin','Sakit','Alfa'].map(x=>`<label class="chip ${x[0].toLowerCase()}"><input type="radio" name="st${i}" value="${x}" ${x=='Hadir'?'checked':''}><span>${x}</span></label>`).join('')}</td><td><input id="ct${i}" placeholder="opsional"></td></tr>`).join('');
   $('#a-rekap').innerHTML='';
 }
 function abAll(){SIS.forEach((_,i)=>document.querySelector(`input[name="st${i}"][value="Hadir"]`).checked=true);}
@@ -664,7 +790,8 @@ document.addEventListener('click',e=>{
   if(t.classList&&t.classList.contains('qimg')){const d=document.createElement('div');d.id='lb';d.innerHTML='<img src="'+t.src+'">';d.onclick=()=>d.remove();(document.fullscreenElement||document.body).appendChild(d);}
 });
 /* ================= Init ================= */
-ddSubTop('#m-sub','#m-top',false,loadMateri);ddSubTop('#s-sub','#s-top',true);ddSubTop('#l-sub','#l-top',true);tryoutDropdown();
+$('#s-src').onchange=()=>{$('#s-lv-wrap').hidden=$('#s-src').value!=='gen';};
+ddSubTop('#m-sub','#m-top',false,loadMateri);ddSubTop('#s-sub','#s-top',true);ddSubTop('#l-sub','#l-top',true);tryoutDropdown();buildDoors();
 abInit();
 </script>
 </body>
