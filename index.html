@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<title>UTBK-SNBT Belajar</title>
+<title>P3AS-PK-PU-PM-SMA-AlKautsar</title>
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},options:{skipHtmlTags:['script','style','textarea','input']}};</script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 <style>
@@ -327,7 +327,7 @@ footer b{color:var(--ye2)}
     <label class="fld">Sumber soal<select id="s-src"><option value="bank">Bank soal (Spreadsheet)</option><option value="gen">Hasil generate (8 slide)</option><option value="modul">Modul P3AS 2026/2027</option></select></label>
     <label class="fld" id="s-lv-wrap" hidden>Tingkat kesulitan<select id="s-lv"><option>mudah</option><option selected>sedang</option><option>sulit</option></select></label>
     <button class="btn" onclick="slideStart()">▶ Mulai</button>
-    <p class="bar-note" id="s-note" hidden>Subtes dan topik tidak berlaku untuk sumber ini. Slide menampilkan soal <b>Modul P3AS 2026/2027</b> sesuai urutan nomor soal pada modul.</p>
+    <p class="bar-note" id="s-note" hidden>Sumber <b>Modul P3AS 2026/2027</b>: pilih <b>subtes</b> untuk menentukan modulnya (PU, PK, atau PM). Topik tidak berlaku; slide tampil berurutan menurut nomor soal pada modul.</p>
   </div>
   <div id="stage" hidden>
     <div class="sl-brand">
@@ -452,7 +452,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ============ KONFIGURASI BACKEND ============
    Isi dengan URL Web App Google Apps Script (Deploy > Manage deployments > URL berakhiran /exec).
    Jika file ini dibuka dari dalam Apps Script sendiri, nilai ini diabaikan. */
-const API_URL='https://script.google.com/macros/s/AKfycbzV1-FR0URiZoC59LYpRAUZ0J2CNRRaoIxBaLzm1JTmfAg9e8w_tcH3z9d3IIFGgnMu/exec';
+const API_URL='ISI_URL_WEB_APP_APPS_SCRIPT_/exec';
 const inGAS=typeof google!=='undefined'&&google.script&&google.script.run;
 const gs=(fn,...a)=>inGAS
   ?new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))
@@ -709,17 +709,16 @@ function genCek(){const a=getAns(GQ,'g');if(!a)return toast('Jawab dulu');const 
 function genPemb(){$('#g-fb').innerHTML=`<div class="fb info"><b>Kunci: ${kunciTxt(GQ)}</b><div>${GQ.Pembahasan}</div></div>`;mj($('#g-fb'));}
 
 /* ================= SLIDE ================= */
+const MODUL_NAMA={PU:'Modul TPS - Penalaran Umum',PK:'Modul TPS - Pengetahuan Kuantitatif',PM:'Modul Penalaran Matematika'};
 let SL=[],si=0,st=0;
 async function slideStart(){
   const sub=$('#s-sub').value;let top=$('#s-top').value;
   const src=$('#s-src').value;
-  if(src!=='modul'){
-    if(!sub)return toast('Pilih subtes terlebih dahulu');
-    if(!top)return toast('Pilih topik terlebih dahulu');
-  }
+  if(!sub)return toast(src==='modul'?'Pilih subtes untuk menentukan modul (PU, PK, atau PM)':'Pilih subtes terlebih dahulu');
+  if(src!=='modul'&&!top)return toast('Pilih topik terlebih dahulu');
   if(top==='*')top='';
   try{
-    if(src==='modul')SL=await gs('getSoalModul');
+    if(src==='modul')SL=await gs('getSoalModul',sub);
     else if(src=='bank')SL=await gs('getSoal',sub,top,'',30,'full');
     else{
       const cand=(top?[top]:TOPIK[sub]).filter(t=>findKey(GEN,t));
@@ -727,7 +726,7 @@ async function slideStart(){
       SL=Array.from({length:8},()=>GEN[findKey(GEN,pick(cand))]($('#s-lv').value));
     }
   }catch(e){return err(e);}
-  if(!SL.length)return toast(src==='modul'?'Sheet "Modul P3AS 2026_2027" masih kosong. Isi soal modul terlebih dahulu.':'Tidak ada soal untuk pilihan ini');
+  if(!SL.length)return toast(src==='modul'?'Sheet "'+MODUL_NAMA[sub]+'" masih kosong. Isi soal modul terlebih dahulu.':'Tidak ada soal untuk pilihan ini');
   INK={};inkIdx=null;si=0;st=0;$('#stage').hidden=false;
   $('#sl-jump').innerHTML=SL.map((_,i)=>`<option value="${i}">${SL[i].No!==undefined?'No. '+SL[i].No:'Slide '+(i+1)}</option>`).join('');slideRender();
 }
@@ -1013,7 +1012,7 @@ document.addEventListener('click',e=>{
 /* ================= Init ================= */
 $('#s-src').onchange=()=>{ // sumber Modul: subtes & topik tidak berlaku
   const v=$('#s-src').value,mod=v==='modul';$('#s-lv-wrap').hidden=v!=='gen';$('#s-note').hidden=!mod;
-  ['#s-sub','#s-top'].forEach(i=>{$(i).disabled=mod;$(i).closest('.fld').classList.toggle('off',mod);});
+  $('#s-top').disabled=mod;$('#s-top').closest('.fld').classList.toggle('off',mod); // subtes tetap aktif: menentukan sheet modul
 };
 ddSubTop('#m-sub','#m-top',false,loadMateri);ddSubTop('#s-sub','#s-top',true);ddSubTop('#l-sub','#l-top',true);tryoutDropdown();buildDoors();
 abInit();initBoards();loadTopik();
