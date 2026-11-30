@@ -245,6 +245,9 @@ header::before{content:'';position:absolute;inset:0;background:var(--star);opaci
 #stage:fullscreen #sl-ink button{width:48px;height:48px;font-size:1.3rem}
 @media(max-width:900px){nav{grid-template-columns:repeat(6,1fr)}}
 @media(max-width:700px){.wb-tools{flex-direction:column;align-items:stretch;gap:6px;padding:8px}.wb-grp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wb-grp>*{flex:none}.wb-tools button,.wb-tools select{white-space:nowrap;min-height:36px;padding:5px 10px}#sl-ink{left:6px;top:6px;gap:4px;padding:4px 6px}#sl-ink button{width:34px;height:34px}}
+.fld.off{opacity:.45}
+.bar-note{grid-column:1/-1;margin:0;padding:8px 12px;background:var(--ye3);border-left:4px solid var(--ye);border-radius:8px;font-size:.88rem;line-height:1.5}
+.bar-note[hidden]{display:none}
 /* ---------- Footer ---------- */
 footer{position:relative;z-index:1;margin-top:auto;background:linear-gradient(120deg,var(--moss),#2f3d14);color:#e8efcf;border-top:4px solid var(--ye);text-align:center;padding:18px 16px 20px}
 footer .ft-wm{font:800 .95rem Georgia,serif;letter-spacing:.35em;color:var(--ye);margin-bottom:6px}
@@ -321,9 +324,10 @@ footer b{color:var(--ye2)}
   <div class="bar">
     <label class="fld">Subtes<select id="s-sub"></select></label>
     <label class="fld">Topik<select id="s-top"></select></label>
-    <label class="fld">Sumber soal<select id="s-src"><option value="bank">Bank soal (Spreadsheet)</option><option value="gen">Hasil generate (8 slide)</option></select></label>
+    <label class="fld">Sumber soal<select id="s-src"><option value="bank">Bank soal (Spreadsheet)</option><option value="gen">Hasil generate (8 slide)</option><option value="modul">Modul P3AS 2026/2027</option></select></label>
     <label class="fld" id="s-lv-wrap" hidden>Tingkat kesulitan<select id="s-lv"><option>mudah</option><option selected>sedang</option><option>sulit</option></select></label>
     <button class="btn" onclick="slideStart()">▶ Mulai</button>
+    <p class="bar-note" id="s-note" hidden>Subtes dan topik tidak berlaku untuk sumber ini. Slide menampilkan soal <b>Modul P3AS 2026/2027</b> sesuai urutan nomor soal pada modul.</p>
   </div>
   <div id="stage" hidden>
     <div class="sl-brand">
@@ -708,25 +712,29 @@ function genPemb(){$('#g-fb').innerHTML=`<div class="fb info"><b>Kunci: ${kunciT
 let SL=[],si=0,st=0;
 async function slideStart(){
   const sub=$('#s-sub').value;let top=$('#s-top').value;
-  if(!sub)return toast('Pilih subtes terlebih dahulu');
-  if(!top)return toast('Pilih topik terlebih dahulu');
+  const src=$('#s-src').value;
+  if(src!=='modul'){
+    if(!sub)return toast('Pilih subtes terlebih dahulu');
+    if(!top)return toast('Pilih topik terlebih dahulu');
+  }
   if(top==='*')top='';
   try{
-    if($('#s-src').value=='bank')SL=await gs('getSoal',sub,top,'',30,'full');
+    if(src==='modul')SL=await gs('getSoalModul');
+    else if(src=='bank')SL=await gs('getSoal',sub,top,'',30,'full');
     else{
       const cand=(top?[top]:TOPIK[sub]).filter(t=>findKey(GEN,t));
       if(!cand.length)return toast('Generator otomatis belum tersedia untuk topik ini. Pilih sumber "Bank soal".');
       SL=Array.from({length:8},()=>GEN[findKey(GEN,pick(cand))]($('#s-lv').value));
     }
   }catch(e){return err(e);}
-  if(!SL.length)return toast('Tidak ada soal untuk pilihan ini');
+  if(!SL.length)return toast(src==='modul'?'Sheet "Modul P3AS 2026_2027" masih kosong. Isi soal modul terlebih dahulu.':'Tidak ada soal untuk pilihan ini');
   INK={};inkIdx=null;si=0;st=0;$('#stage').hidden=false;
-  $('#sl-jump').innerHTML=SL.map((_,i)=>`<option value="${i}">Slide ${i+1}</option>`).join('');slideRender();
+  $('#sl-jump').innerHTML=SL.map((_,i)=>`<option value="${i}">${SL[i].No!==undefined?'No. '+SL[i].No:'Slide '+(i+1)}</option>`).join('');slideRender();
 }
 function slideRender(){
   if(typeof SLWB!=='undefined'&&SLWB){if(inkIdx!==null)INK[inkIdx]=SLWB.strokes.slice();SLWB.load(INK[si]||[]);inkIdx=si;}
   const q=SL[si];$('#sl-jump').value=si;
-  let h=`<div class="sl-meta"><b>${TIPE_NAMA[q.Tipe]||q.Tipe}</b> · ${q.Topik||''} · Slide ${si+1}/${SL.length}</div><div>${q.Soal}</div>${vizAll(q.Visual)}`;
+  let h=`<div class="sl-meta"><b>${TIPE_NAMA[q.Tipe]||q.Tipe}</b> · ${q.Topik||''} · ${q.No!==undefined?'No. '+q.No+' · ':''}Slide ${si+1}/${SL.length}</div><div>${q.Soal}</div>${vizAll(q.Visual)}`;
   { // opsi tampil otomatis bersama soal
     if(q.Tipe=='TB')h+='<ol>'+q.Opsi.map(o=>`<li>${o} <i>(Benar / Salah)</i></li>`).join('')+'</ol>';
     else if(q.Tipe=='ISIAN')h+='<p><i>Jawaban berupa isian singkat.</i></p>';
@@ -1003,7 +1011,10 @@ document.addEventListener('click',e=>{
   if(t.classList&&t.classList.contains('qimg')){const d=document.createElement('div');d.id='lb';d.innerHTML='<img src="'+t.src+'">';d.onclick=()=>d.remove();(document.fullscreenElement||document.body).appendChild(d);}
 });
 /* ================= Init ================= */
-$('#s-src').onchange=()=>{$('#s-lv-wrap').hidden=$('#s-src').value!=='gen';};
+$('#s-src').onchange=()=>{ // sumber Modul: subtes & topik tidak berlaku
+  const v=$('#s-src').value,mod=v==='modul';$('#s-lv-wrap').hidden=v!=='gen';$('#s-note').hidden=!mod;
+  ['#s-sub','#s-top'].forEach(i=>{$(i).disabled=mod;$(i).closest('.fld').classList.toggle('off',mod);});
+};
 ddSubTop('#m-sub','#m-top',false,loadMateri);ddSubTop('#s-sub','#s-top',true);ddSubTop('#l-sub','#l-top',true);tryoutDropdown();buildDoors();
 abInit();initBoards();loadTopik();
 </script>
